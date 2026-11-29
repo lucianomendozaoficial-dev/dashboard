@@ -8,7 +8,7 @@
    - Las llamadas a la API de GitHub NUNCA se cachean: los datos
      tienen que ser siempre los reales.
    ================================================================ */
-const VERSION = 'dashboard-v39';
+const VERSION = 'dashboard-v41';
 const SHELL = ['./', './index.html', './tenant.js', './global.js', './manifest.json',
   './pwa.js',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon-32.png'];

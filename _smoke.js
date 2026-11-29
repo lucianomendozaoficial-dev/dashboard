@@ -213,7 +213,7 @@ X.state.cajaMonth = mkHoy;
 const htmlCaja = X.renderCaja();
 check('la sección Caja lista los cobros', htmlCaja.includes('V-1') && htmlCaja.includes('V-3'), htmlCaja.length);
 check('la sección Caja muestra los totales por medio', htmlCaja.includes('$1.000') && htmlCaja.includes('$2.500'), 'no aparecen los montos');
-check('la sección Caja compara con ventas.json', htmlCaja.includes('ventas.json'));
+check('la sección Caja compara con las ventas del mes', htmlCaja.includes('ventas del mes') && !htmlCaja.includes('ventas.json'));
 check('la sección Caja suma el total en el título', htmlCaja.includes('$5.000'), 'no aparece $5.000');
 
 /* ================= HISTORIAL DEL USUARIO (en su cuenta) ================= */

@@ -2151,7 +2151,7 @@ img, svg, video, canvas { max-width: 100%; }
          onerror="this.style.display='none'; this.parentElement.textContent='D';">
   </div>
   <div class="loading__spinner"><i class="fa-solid fa-spinner"></i></div>
-  <div class="loading__text">Cargando datos del servidor…</div>
+  <div class="loading__text">Cargando datos…</div>
 </div>
 
 <!-- MARCA DE AGUA -->
@@ -3562,14 +3562,14 @@ function cerrarConteo() {
   showConfirm({
     title: 'Cerrar conteo',
     message:
-      'Se va a archivar lo que está abierto en <strong>ventas.json</strong>:<br><br>' +
+      'Se va a cerrar el conteo de:<br><br>' +
       detalle.map(d => '· <strong>' + monthLabel(d.mk) + '</strong>: ' + d.count + ' ventas · ' + formatPrice(d.total) +
         (d.parcial ? ' <span class="badge badge--amber" style="margin-left:4px;">corte parcial</span>' : '')).join('<br>') +
       '<br><br>Total: <strong>' + formatPrice(totalCierre) + '</strong> en <strong>' + countCierre + '</strong> ventas.' +
       (hayParcial
         ? '<br><br>Como estás cerrando <strong>antes de fin de mes</strong>, a los clientes <strong>no</strong> se les reinician las compras: siguen sumando hasta el cierre del mes.'
         : '<br><br>Al ser un <strong>cierre de mes</strong>, los contadores de compras y gastado de los clientes vuelven a cero.') +
-      '<br><br>El resumen queda en <strong>historial.json</strong> y se puede reabrir desde el detalle del mes.',
+      '<br><br>El resumen queda guardado en el Historial y se puede reabrir desde el detalle del mes.',
     confirmText: 'Sí, cerrar conteo',
     icon: 'fa-lock',
     onConfirm: async () => {
@@ -3593,7 +3593,7 @@ async function reopenMonth(mk) {
 
   showConfirm({
     title: 'Reabrir ' + monthLabel(mk),
-    message: 'Se devuelven las ventas de <strong>' + monthLabel(mk) + '</strong> a ventas.json y el mes sale del historial.' +
+    message: 'Se devuelven las ventas de <strong>' + monthLabel(mk) + '</strong> al mes en curso y el mes sale del Historial.' +
       (already ? '<br><br><strong>Atención:</strong> ya hay ' + already + ' ventas de ese mes en caja; se evitan duplicados por N° de orden.' : '') +
       '<br><br>Si el mes se archivó sin el detalle de ventas, no se podrá restaurar.',
     confirmText: 'Reabrir mes',
@@ -5096,7 +5096,7 @@ function openUserDetail(dni) {
     ${deCuenta ? `<div class="insight insight--info" style="margin-bottom:14px;">
       <i class="fa-solid fa-user-check"></i>
       <span><strong>${deCuenta}</strong> de estas compras están guardadas en la cuenta del cliente
-      (en <strong>usuarios.json</strong>) y se ven aunque el mes ya esté cerrado en el Historial.</span>
+      y se ven aunque el mes ya esté cerrado en el Historial.</span>
     </div>` : ''}
 
     <div style="margin-bottom:18px;">
@@ -6066,13 +6066,13 @@ function renderSettings() {
 
     <div class="card card--danger" style="border-color:#FECACA;">
       <div class="card__header">
-        <div class="card__title" style="color:#B91C1C;"><i class="fa-solid fa-triangle-exclamation"></i> Limpiar base de datos</div>
+        <div class="card__title" style="color:#B91C1C;"><i class="fa-solid fa-triangle-exclamation"></i> Limpiar datos del súper</div>
         <span class="badge badge--red">Irreversible</span>
       </div>
       <div class="card__body">
         <div class="insight insight--bad" style="margin-bottom:14px;">
           <i class="fa-solid fa-circle-exclamation"></i>
-          <span>Borra <b>todo</b> de la base de este súper: productos, clientes locales, ventas, historial, cobros, cierres, ofertas y cuentas de cajeras. Tu cuenta de administrador se conserva para que puedas seguir entrando.</span>
+          <span>Borra <b>todo</b> de este súper: productos, clientes locales, ventas, historial, cobros, cierres, ofertas y cuentas de cajeras. Tu cuenta de administrador se conserva para que puedas seguir entrando.</span>
         </div>
         <div class="form-grid">
           <div class="form-field">
@@ -6530,7 +6530,7 @@ function renderSales() {
     ${archivedCount ? `
       <div class="insight insight--info" style="margin-bottom:14px;">
         <i class="fa-solid fa-box-archive"></i>
-        <span>Acá se muestran las ventas que siguen en <strong>ventas.json</strong>.
+        <span>Acá se muestran las ventas del período.
         Hay <strong>${archivedCount}</strong> ${archivedCount === 1 ? 'mes archivado' : 'meses archivados'} en el
         <strong>Historial</strong>.<button class="btn btn--sm btn--ghost" style="margin-left:8px;" data-action="go" data-id="history">Ver historial</button></span>
       </div>` : ''}
@@ -6959,10 +6959,10 @@ function renderCaja() {
     if (esMesActual) {
       comparacion = Math.abs(sinCobro) < 0.005
         ? `<div class="insight insight--ok"><i class="fa-solid fa-circle-check"></i><span>
-             Coincide: la tablet cobró <strong>${formatPrice(r.total)}</strong> y en <strong>ventas.json</strong>
+             Coincide: la tablet cobró <strong>${formatPrice(r.total)}</strong> y en las ventas del mes
              hay <strong>${formatPrice(totalVentas)}</strong> (${ventasMes.length} ventas).</span></div>`
         : `<div class="insight insight--warn"><i class="fa-solid fa-triangle-exclamation"></i><span>
-             En <strong>ventas.json</strong> hay <strong>${formatPrice(totalVentas)}</strong> (${ventasMes.length} ventas)
+             En las ventas del mes hay <strong>${formatPrice(totalVentas)}</strong> (${ventasMes.length} ventas)
              y la tablet registró <strong>${formatPrice(r.total)}</strong>:
              ${sinCobro > 0
                ? 'faltan registrar <strong>' + formatPrice(sinCobro) + '</strong> en la caja.'
@@ -6970,7 +6970,7 @@ function renderCaja() {
     } else {
       comparacion = `<div class="insight insight--info"><i class="fa-solid fa-box-archive"></i><span>
         Las ventas de ${monthLabel(mk)} ya están archivadas en el <strong>Historial</strong>; acá se muestran
-        los cobros que quedaron guardados en <strong>${escapeHtml(CONFIG.files.cobros)}/</strong>.</span></div>`;
+        los cobros que quedaron guardados en la caja.</span></div>`;
     }
   }
 
@@ -7076,7 +7076,7 @@ function renderCaja() {
 
     ${state.cajaError ? `<div class="insight insight--bad" style="margin-top:14px;">
       <i class="fa-solid fa-triangle-exclamation"></i>
-      <span>No se pudieron leer los archivos de la caja (${escapeHtml(state.cajaError)}).</span></div>` : ''}
+      <span>No se pudieron cargar los cobros de la caja.</span></div>` : ''}
 
     ${signatureBlock()}
   `;
@@ -7148,12 +7148,12 @@ function renderHistory() {
       <div class="dash-head__info">
         <div class="dash-head__title"><i class="fa-solid fa-clock-rotate-left"></i> Historial de ventas</div>
         <div class="dash-head__sub">
-          <i class="fa-solid fa-file-code"></i> Guardado en <strong>historial.json</strong> de tu base
+          <i class="fa-solid fa-clock-rotate-left"></i> Tus meses cerrados, siempre a mano
         </div>
       </div>
       <div class="dash-head__actions">
         <button class="btn btn--primary btn--sm" type="button" data-action="cerrarConteo"
-                title="Archiva lo que está abierto en ventas.json (podés hacerlo antes de fin de mes)">
+                title="Cierra el mes y guarda su resumen">
           <i class="fa-solid fa-lock"></i> Cerrar conteo
         </button>
         ${yearTabs}
@@ -7192,7 +7192,7 @@ function renderHistory() {
         <div class="card__body">
           <div class="insight insight--warn" style="margin-bottom:12px;">
             <i class="fa-solid fa-circle-info"></i>
-            <span>Estos meses siguen en <strong>ventas.json</strong>. Al cerrarlos se consolidan en <strong>historial.json</strong> y se liberan de la caja, así el panel carga rápido y el dashboard queda sólo con el mes en curso.</span>
+            <span>Estos meses todavía tienen ventas abiertas. Al cerrarlos se guarda el resumen completo y quedan disponibles en el Historial.</span>
           </div>
           <div class="quick-list">
             ${pending.map(r => `
@@ -7218,12 +7218,10 @@ function renderHistory() {
         <div style="font-size:12.5px;color:var(--text-secondary);font-weight:600;line-height:1.6;">
           <strong style="color:var(--text);">Cómo funciona el cierre:</strong> no se cierra solo. Cuando vos quieras,
           tocás <strong>Cerrar conteo</strong> y se guarda el resumen completo (total, días, productos más vendidos,
-          cajeras, mejores clientes y lo que gastó cada cliente) en <strong>historial.json</strong>; después se quitan
-          esas ventas de <strong>ventas.json</strong>. Si cerrás <strong>antes de fin de mes</strong>, es un
-          <strong>corte parcial</strong>: los clientes no pierden sus compras y se sigue contando el mismo mes.
-          Cuando el mes ya terminó, además se ponen en <strong>cero</strong> los contadores de los clientes.
-          Si algo falla en el camino, no se pierde nada: primero se escribe el historial.
-          Podés <strong>reabrir</strong> un mes desde su detalle si necesitás corregirlo.
+          cajeras, mejores clientes y lo que gastó cada cliente); después esas ventas quedan dentro del historial del mes.
+          Si cerrás <strong>antes de fin de mes</strong>, es un <strong>corte parcial</strong>: los clientes no pierden
+          sus compras y se sigue contando el mismo mes. Cuando el mes ya terminó, además se ponen en <strong>cero</strong>
+          los contadores de los clientes. Podés <strong>reabrir</strong> un mes desde su detalle si necesitás corregirlo.
         </div>
       </div>
     </div>
@@ -7845,9 +7843,8 @@ async function handleAction(el, e) {
         message: isLeftover
           ? 'Se van a sumar <strong>' + formatPrice(r.liveTotal) + '</strong> (' + r.liveCount + ' ventas) al mes ya archivado.<br><br>' +
             'Nuevo total del mes: <strong>' + formatPrice(merged) + '</strong> en ' + mergedCount + ' ventas.<br><br>¿Confirmás?'
-          : 'Se van a archivar <strong>' + formatPrice(r ? r.liveTotal : 0) + '</strong> en ' +
-            (r ? r.liveCount : 0) + ' ventas dentro de <strong>historial.json</strong> y se quitarán de ' +
-            'ventas.json.<br><br>' +
+          : 'Se van a guardar <strong>' + formatPrice(r ? r.liveTotal : 0) + '</strong> en ' +
+            (r ? r.liveCount : 0) + ' ventas dentro del <strong>Historial</strong> del mes.<br><br>' +
             (esParcial
               ? 'Es un <strong>corte antes de fin de mes</strong>: a los clientes <strong>no</strong> se les reinician las compras, siguen sumando hasta el cierre del mes.'
               : 'Además, <strong>los contadores de los clientes vuelven a cero</strong> (compras y gastado) para arrancar el mes nuevo. ' +
