@@ -2078,6 +2078,48 @@ input, select, textarea { font-family:inherit; border:none; outline:none; backgr
   .dash-gate__foot{font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#AEAEB2;margin-top:16px;}
   .dash-gate__link{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:800;color:#6E6E73;text-decoration:none;}
   .dash-gate__link:hover{color:#2563EB;}
+
+/* ================================================================
+   AJUSTES FINALES · celular (dashboard)
+   ================================================================ */
+@media (max-width:520px) {
+  .topbar { padding-left:12px; padding-right:12px; gap:7px; }
+  .topbar__title { font-size:15px; }
+  .topbar__title i { font-size:14px; }
+  .topbar__super { max-width:120px; padding:6px 8px; font-size:10px; }
+  .topbar__actions { gap:5px; }
+  .icon-btn { width:35px; height:35px; font-size:13px; }
+  .admin-content { padding:12px; padding-bottom:calc(18px + var(--bottom-nav-h) + var(--safe-bottom)); }
+  .stats-grid { grid-template-columns:1fr 1fr; gap:8px; }
+  .stat-card { padding:12px; border-radius:14px; }
+  .stat-card__value { font-size:19px; }
+  .dash-head { align-items:flex-start; }
+  .dash-head__title { font-size:18px; }
+  .section-title h2 { font-size:17px; }
+  .months-grid { grid-template-columns:1fr; }
+  .user-stats { grid-template-columns:1fr 1fr 1fr; }
+  .user-stat { padding:9px 8px; }
+  .user-stat__value { font-size:14px; }
+  .data-table { min-width:620px; }
+  .table-wrap { overflow-x:auto; }
+  .modal__card { padding:20px 15px 16px; max-height:92dvh; }
+  .modal__title { font-size:16px; }
+  .toast-wrap { left:10px; right:10px; }
+}
+
+/* ================================================================
+   Sin zoom accidental + ajuste de pantallas
+   ================================================================ */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { touch-action: manipulation; }
+button, a, input, select, textarea { touch-action: manipulation; }
+img, svg, video, canvas { max-width: 100%; }
+@media (max-width: 600px) {
+  input, select, textarea { font-size: 16px !important; }
+}
+
+.bottom-nav__inner{grid-template-columns:repeat(9,minmax(0,1fr));}
+@media (max-width:520px){.bottom-nav__item{font-size:8px;gap:2px;}.bottom-nav__item i{font-size:15px;}}
 </style>
 
 <div class="dash-gate" id="dashGate" hidden>
@@ -2327,7 +2369,6 @@ input, select, textarea { font-family:inherit; border:none; outline:none; backgr
           <select id="cajeraRole">
             <option value="cajera">Cajera</option>
             <option value="pos">Punto / POS</option>
-            <option value="admin">Administrador</option>
           </select>
         </div>
         <div class="form-field">
@@ -2564,6 +2605,7 @@ const CONFIG = {
     cajeras: 'cajeras.json',
     history: 'historial.json',
     ofertas: 'ofertas.json',
+    config: 'config.json',
     cobros: 'cobros-caja',                    // carpeta: cobros-caja/AAAA-MM.json
     cierres: 'cobros-caja/cierres.json',      // cierres de caja de la tablet
   },
@@ -2601,6 +2643,7 @@ const state = {
   cobros: {},      // cobros de la tablet: { 'YYYY-MM': [ {numero,total,metodo,...} ] }
   cierres: [],     // cierres de caja guardados desde la tablet
   ofertas: [],     // ofertas.json: propuestas de oferta y ofertas activas
+  config: {},      // config.json del súper
   cajaMonth: null, // mes visible en la sección Caja
   cajaLoading: false,
   cajaError: null,
@@ -3897,8 +3940,9 @@ async function loadAllData() {
       ghReadJSON(CONFIG.files.cajeras),
       ghReadJSON(CONFIG.files.history),
       ghReadJSON(CONFIG.files.ofertas),
+      ghReadJSON(CONFIG.files.config),
     ]);
-    const [pRes, uRes, sRes, cRes, hRes, oRes] = results;
+    const [pRes, uRes, sRes, cRes, hRes, oRes, cfgRes] = results;
 
     state.products = (pRes.status === 'fulfilled' && Array.isArray(pRes.value.data))
       ? pRes.value.data.map(normalizeProduct).filter(Boolean) : [];
@@ -3911,10 +3955,13 @@ async function loadAllData() {
         .sort((a, b) => new Date(b.fecha) - new Date(a.fecha)) : [];
 
     state.cajeras = (cRes.status === 'fulfilled' && Array.isArray(cRes.value.data))
-      ? cRes.value.data.map(normalizeCajera).filter(Boolean) : [];
+      ? cRes.value.data.map(normalizeCajera).filter(c => c && c.role !== 'admin') : [];
 
     state.ofertas = (oRes.status === 'fulfilled' && Array.isArray(oRes.value.data))
       ? oRes.value.data.filter(o => o && (o.codigo || o.id)) : [];
+
+    state.config = (cfgRes.status === 'fulfilled' && cfgRes.value.data && typeof cfgRes.value.data === 'object')
+      ? cfgRes.value.data : {};
 
     // Historial: si existe se usa como fuente; si no, se conserva el índice local
     // (guardamos el registro COMPLETO en memoria para poder descontar stock de
@@ -3926,21 +3973,8 @@ async function loadAllData() {
       console.warn('[loadAllData] historial.json no disponible');
     }
 
-    // Si el archivo no existe (404) se crea; si existe pero está vacío, se respeta
-    const cajerasMissing = cRes.status === 'fulfilled' && cRes.value.missing;
-    if (state.cajeras.length === 0 && cajerasMissing) {
-      state.cajeras = [
-        { id: 1, nombre: 'Luciano Mendoza',  pin: '2378', activa: true },
-        { id: 2, nombre: 'Carlos Gómez',     pin: '5678', activa: true },
-        { id: 3, nombre: 'Laura Fernández',  pin: '9012', activa: true },
-      ];
-      try {
-        await ghWriteWithRetry(CONFIG.files.cajeras, (data) => {
-          const current = Array.isArray(data) ? data : [];
-          return current.length ? current : state.cajeras;
-        }, 'Crear cajeras.json con datos iniciales');
-      } catch (e) { console.warn('No se pudo crear cajeras.json', e); }
-    }
+    // Las cajeras salen siempre del staff real del súper (nunca de una lista vieja).
+    // No se crean cuentas de ejemplo automáticamente.
 
     // historial.json: se crea vacío la primera vez para que el repo lo tenga
     if (hRes.status === 'fulfilled' && hRes.value.missing) {
@@ -4138,6 +4172,7 @@ const SECTIONS = [
   { id: 'sales',     label: 'Ventas',     short: 'Ventas',   icon: 'fa-receipt' },
   { id: 'caja',      label: 'Caja',       short: 'Caja',     icon: 'fa-cash-register' },
   { id: 'history',   label: 'Historial',  short: 'Historial',icon: 'fa-clock-rotate-left' },
+  { id: 'settings',  label: 'Configuración', short: 'Config.', icon: 'fa-gear' },
 ];
 
 function renderSidebar() {
@@ -4216,6 +4251,7 @@ function renderContent() {
     case 'sales':     el.innerHTML = renderSales();     break;
     case 'caja':      el.innerHTML = renderCaja();      break;
     case 'history':   el.innerHTML = renderHistory();   break;
+    case 'settings':  el.innerHTML = renderSettings();  break;
     default:          el.innerHTML = renderDashboard();
   }
 
@@ -5972,6 +6008,147 @@ function confirmDeleteProduct(id) {
 }
 
 /* ================================================================
+   CONFIGURACIÓN
+   ================================================================ */
+function renderSettings() {
+  const t = DASH_TENANT || {};
+  const cfg = state.config || {};
+  return `
+    <div class="section-title">
+      <h2><i class="fa-solid fa-gear"></i> Configuración</h2>
+      <span class="badge badge--gray">${escapeHtml(t.nombre || 'Súper')}</span>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card__header">
+        <div class="card__title"><i class="fa-solid fa-store"></i> Datos del súper</div>
+        <span class="badge badge--green"><i class="fa-solid fa-lock"></i> Sólo lectura</span>
+      </div>
+      <div class="card__body">
+        <div class="info-list">
+          <div class="info-row"><span>Súper</span><strong>${escapeHtml(t.nombre || '—')}</strong></div>
+          <div class="info-row"><span>ID</span><strong>${escapeHtml(t.id || '—')}</strong></div>
+          <div class="info-row"><span>Ciudad</span><strong>${escapeHtml(t.ciudad || '—')}</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card__header">
+        <div class="card__title"><i class="fa-solid fa-sliders"></i> Configuración de la caja</div>
+      </div>
+      <div class="card__body">
+        <form id="settingsForm" onsubmit="Admin.saveSettings(event)">
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Nombre de esta caja</label>
+              <input type="text" id="setCajaName" value="${escapeHtml(cfg.cajaName || 'Caja 1')}" placeholder="Caja 1">
+            </div>
+            <div class="form-field">
+              <label>Moneda</label>
+              <input type="text" id="setMoneda" value="${escapeHtml(cfg.moneda || 'ARS')}" placeholder="ARS">
+            </div>
+            <div class="form-field">
+              <label>Dirección</label>
+              <input type="text" id="setDireccion" value="${escapeHtml(cfg.direccion || t.direccion || '')}" placeholder="Av. Siempre Viva 123">
+            </div>
+            <div class="form-field">
+              <label>Teléfono</label>
+              <input type="tel" id="setTelefono" value="${escapeHtml(cfg.telefono || t.telefono || '')}" placeholder="11 5555 5555">
+            </div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-top:16px;">
+            <button class="btn btn--primary" type="submit"><i class="fa-solid fa-check"></i> Guardar configuración</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card card--danger" style="border-color:#FECACA;">
+      <div class="card__header">
+        <div class="card__title" style="color:#B91C1C;"><i class="fa-solid fa-triangle-exclamation"></i> Limpiar base de datos</div>
+        <span class="badge badge--red">Irreversible</span>
+      </div>
+      <div class="card__body">
+        <div class="insight insight--bad" style="margin-bottom:14px;">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <span>Borra <b>todo</b> de la base de este súper: productos, clientes locales, ventas, historial, cobros, cierres, ofertas y cuentas de cajeras. Tu cuenta de administrador se conserva para que puedas seguir entrando.</span>
+        </div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label>Clave del súper</label>
+            <input type="password" id="resetSuperPass" placeholder="Tu contraseña de administrador" autocomplete="current-password">
+          </div>
+          <div class="form-field">
+            <label>Confirmación</label>
+            <input type="text" id="resetSuperConfirm" placeholder="Escribí BORRAR" autocomplete="off">
+          </div>
+        </div>
+        <div class="form-error" id="resetSuperError" style="color:#B91C1C;font-weight:800;font-size:12px;min-height:18px;"></div>
+        <div style="display:flex;justify-content:flex-end;margin-top:10px;">
+          <button class="btn" style="background:#DC2626;color:#fff;" type="button" onclick="Admin.resetSuper(event)">
+            <i class="fa-solid fa-trash-can"></i> Limpiar toda la base
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+async function saveSettings(ev) {
+  ev.preventDefault();
+  const cfg = Object.assign({}, state.config || {}, {
+    cajaName: (document.getElementById('setCajaName').value || '').trim() || 'Caja 1',
+    moneda: (document.getElementById('setMoneda').value || '').trim() || 'ARS',
+    direccion: (document.getElementById('setDireccion').value || '').trim(),
+    telefono: (document.getElementById('setTelefono').value || '').trim(),
+  });
+  try {
+    await ghWriteWithRetry(CONFIG.files.config, () => cfg, 'Configuración del súper');
+    state.config = cfg;
+    showToast('Configuración guardada', 'success');
+  } catch (e) {
+    showToast('No se pudo guardar: ' + e.message, 'error');
+  }
+}
+
+async function resetSuper(ev) {
+  const pass = document.getElementById('resetSuperPass').value;
+  const conf = (document.getElementById('resetSuperConfirm').value || '').trim().toUpperCase();
+  const err = document.getElementById('resetSuperError');
+  err.textContent = '';
+  if (!pass) { err.textContent = 'Ingresá la clave del súper.'; return; }
+  if (conf !== 'BORRAR') { err.textContent = 'Escribí BORRAR para confirmar.'; return; }
+  const btn = ev && ev.target ? ev.target.closest('button') : null;
+  if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Limpiando…'; }
+  try {
+    const res = await ZumaTenant.rpc('zuma_admin_reset_super', {
+      p_token: DB_TOKEN, p_password: pass, p_confirm: 'BORRAR',
+    });
+    if (!res || !res.ok) {
+      const map = {
+        PASSWORD_INCORRECTA: 'La clave del súper no es correcta.',
+        CONFIRMACION_INVALIDA: 'Escribí BORRAR para confirmar.',
+      };
+      throw new Error(map[res && res.error] || 'No se pudo limpiar la base.');
+    }
+    try {
+      if (DASH_TENANT && DASH_TENANT.centralKey) {
+        await ZumaGlobal.rpc('zuma_global_purge_super_purchases', {
+          p_super_id: DASH_TENANT.id, p_key: DASH_TENANT.centralKey,
+        });
+      }
+    } catch (e) { console.warn('[Config] Historial global:', e.message); }
+    await loadAllData();
+    renderAll();
+    showToast('Base limpiada. Quedó todo como nuevo.', 'success');
+  } catch (e) {
+    err.textContent = e.message || 'No se pudo limpiar la base.';
+    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-trash-can"></i> Limpiar toda la base'; }
+  }
+}
+
+/* ================================================================
    CAJERAS
    ================================================================ */
 function renderCajeras() {
@@ -7563,6 +7740,8 @@ const Admin = {
   closeMonth,
   reopenMonth,
   clearGoal,
+  saveSettings,
+  resetSuper,
   openContactModal,
   goToContact,
   refresh: async function () {
@@ -7613,16 +7792,16 @@ async function handleAction(el, e) {
       quitarOferta(id);
       break;
     case 'cajera':
-      openCajeraDetail(Number(id));
+      openCajeraDetail(id);
       break;
     case 'deleteProduct':
       confirmDeleteProduct(id);
       break;
     case 'deleteCajera':
-      confirmDeleteCajera(Number(id));
+      confirmDeleteCajera(id);
       break;
     case 'editCajera':
-      openCajeraForm(Number(id));
+      openCajeraForm(id);
       break;
     case 'cerrarCajaCajera':
       openCerrarCaja(el.getAttribute('data-name') || '');
@@ -7863,6 +8042,7 @@ function renderNetState() {
    BOOT
    ================================================================ */
 async function init() {
+  try { window.__MP_OK = true; } catch (e) {}
   const ready = await dashBoot();
   if (!ready) return;
   const sidebarSuper = document.getElementById('sidebarSuper');
@@ -7921,41 +8101,3 @@ document.addEventListener('DOMContentLoaded', init);
 
 </body>
 </html>
-/* ================================================================
-   AJUSTES FINALES · celular (dashboard)
-   ================================================================ */
-@media (max-width:520px) {
-  .topbar { padding-left:12px; padding-right:12px; gap:7px; }
-  .topbar__title { font-size:15px; }
-  .topbar__title i { font-size:14px; }
-  .topbar__super { max-width:120px; padding:6px 8px; font-size:10px; }
-  .topbar__actions { gap:5px; }
-  .icon-btn { width:35px; height:35px; font-size:13px; }
-  .admin-content { padding:12px; padding-bottom:calc(18px + var(--bottom-nav-h) + var(--safe-bottom)); }
-  .stats-grid { grid-template-columns:1fr 1fr; gap:8px; }
-  .stat-card { padding:12px; border-radius:14px; }
-  .stat-card__value { font-size:19px; }
-  .dash-head { align-items:flex-start; }
-  .dash-head__title { font-size:18px; }
-  .section-title h2 { font-size:17px; }
-  .months-grid { grid-template-columns:1fr; }
-  .user-stats { grid-template-columns:1fr 1fr 1fr; }
-  .user-stat { padding:9px 8px; }
-  .user-stat__value { font-size:14px; }
-  .data-table { min-width:620px; }
-  .table-wrap { overflow-x:auto; }
-  .modal__card { padding:20px 15px 16px; max-height:92dvh; }
-  .modal__title { font-size:16px; }
-  .toast-wrap { left:10px; right:10px; }
-}
-
-/* ================================================================
-   Sin zoom accidental + ajuste de pantallas
-   ================================================================ */
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { touch-action: manipulation; }
-button, a, input, select, textarea { touch-action: manipulation; }
-img, svg, video, canvas { max-width: 100%; }
-@media (max-width: 600px) {
-  input, select, textarea { font-size: 16px !important; }
-}
