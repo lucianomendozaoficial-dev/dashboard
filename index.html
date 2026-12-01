@@ -2120,7 +2120,110 @@ img, svg, video, canvas { max-width: 100%; }
 
 .bottom-nav__inner{grid-template-columns:repeat(9,minmax(0,1fr));}
 @media (max-width:520px){.bottom-nav__item{font-size:8px;gap:2px;}.bottom-nav__item i{font-size:15px;}}
-</style>
+
+/* ================================================================
+   DASHBOARD · NUEVAS SECCIONES
+   ================================================================ */
+.subnav{display:flex;gap:6px;overflow-x:auto;padding:0 0 14px;margin:0 0 2px;scrollbar-width:none;}
+.subnav::-webkit-scrollbar{display:none;}
+.subnav__tab{border:1px solid var(--border-light);background:#fff;color:var(--text-secondary);border-radius:999px;padding:7px 13px;font-family:inherit;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer;transition:.2s;}
+.subnav__tab:hover{border-color:var(--brand-light);color:var(--brand);}
+.subnav__tab.is-on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.22);}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px;}
+.kpi-card{background:#fff;border:1px solid var(--border-light);border-radius:15px;padding:13px;box-shadow:var(--shadow-xs);min-width:0;}
+.kpi-card__top{display:flex;align-items:center;gap:6px;font-size:9px;font-weight:900;letter-spacing:.55px;text-transform:uppercase;color:var(--text-tertiary);margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.kpi-card__icon{width:24px;height:24px;border-radius:8px;background:#EFF6FF;color:#2563EB;display:grid;place-items:center;font-size:10px;flex:none;}
+.kpi-card b{display:block;font-size:20px;font-weight:900;letter-spacing:-.7px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.kpi-card small{display:block;font-size:9.5px;font-weight:700;color:var(--text-tertiary);margin-top:2px;}
+.kpi-card--green .kpi-card__icon{background:#ECFDF5;color:#059669;}
+.kpi-card--amber .kpi-card__icon{background:#FFFBEB;color:#D97706;}
+.kpi-card--violet .kpi-card__icon{background:#F5F3FF;color:#7C3AED;}
+.kpi-card--red .kpi-card__icon{background:#FEF2F2;color:#DC2626;}
+.home-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px;margin-bottom:16px;}
+.home-side{display:flex;flex-direction:column;gap:14px;}
+.home-chart-card .card__body{padding-bottom:10px;}
+.chart-total{font-size:26px;font-weight:900;letter-spacing:-1px;color:var(--text);margin-bottom:2px;}
+.chart-total small{display:block;font-size:9.5px;font-weight:700;color:var(--text-tertiary);letter-spacing:0;margin-top:2px;}
+.simple-bars{display:flex;align-items:flex-end;gap:6px;height:calc(var(--bars-h,110px) + 18px);padding-top:8px;}
+.simple-bar{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px;}
+.simple-bar__col{width:100%;max-width:34px;height:var(--bars-h,110px);display:flex;align-items:flex-end;border-radius:6px;background:#F1F5F9;overflow:hidden;}
+.simple-bar__col span{display:block;width:100%;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,#60A5FA,#2563EB);min-height:3px;transition:height .5s var(--ease-spring);}
+.simple-bar small{font-size:8px;font-weight:800;color:var(--text-tertiary);text-transform:capitalize;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+.top-product{display:flex;align-items:center;gap:10px;}
+.top-product__ico{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#FEF3C7,#FDE68A);color:#B45309;display:grid;place-items:center;font-size:17px;flex:none;}
+.top-product b{display:block;font-size:12.5px;font-weight:900;color:var(--text);line-height:1.25;}
+.top-product span{display:block;font-size:9.5px;font-weight:700;color:var(--text-tertiary);margin-top:2px;}
+.cash-mini__row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed var(--border-light);font-size:11px;font-weight:700;color:var(--text-secondary);}
+.cash-mini__row:last-of-type{border-bottom:0;}
+.cash-mini__row i{width:18px;color:var(--brand);text-align:center;margin-right:3px;}
+.cash-mini__row b{font-size:12px;font-weight:900;color:var(--text);}
+.cash-mini__total{display:flex;justify-content:space-between;align-items:center;margin-top:7px;padding-top:9px;border-top:1.5px solid var(--border-light);font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.4px;color:var(--text-tertiary);}
+.cash-mini__total b{font-size:17px;letter-spacing:-.5px;color:var(--text);}
+.quick-actions-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.quick-action{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border-light);border-radius:13px;padding:10px 11px;font-family:inherit;text-align:left;cursor:pointer;min-width:0;}
+.quick-action>i{width:30px;height:30px;border-radius:9px;background:#EFF6FF;color:#2563EB;display:grid;place-items:center;font-size:12px;flex:none;}
+.quick-action span{font-size:10px;font-weight:800;color:var(--text-secondary);flex:1;min-width:0;}
+.quick-action b{font-size:9px;font-weight:900;color:var(--brand);white-space:nowrap;}
+.quick-action:hover{border-color:var(--brand-light);background:var(--brand-50);}
+.empty-mini{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:16px 10px;color:var(--text-tertiary);}
+.empty-mini i{font-size:22px;color:#CBD5E1;margin-bottom:3px;}
+.empty-mini b{font-size:11px;font-weight:900;color:var(--text);}
+.empty-mini span{font-size:9.5px;font-weight:600;line-height:1.4;}
+.rank{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#EFF6FF;color:#2563EB;font-size:10px;font-weight:900;}
+.mini-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--border-light);font-size:10.5px;}
+.mini-row:last-child{border-bottom:0;}
+.mini-row b{font-weight:800;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.mini-row span{color:var(--text-tertiary);font-weight:700;white-space:nowrap;}
+
+/* Anuncios */
+.ann-help{display:flex;gap:9px;align-items:flex-start;background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:10.5px;line-height:1.45;color:#92400E;font-weight:600;}
+.ann-help i{color:#D97706;margin-top:2px;}
+.ann-samples{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:14px;font-size:9px;font-weight:800;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.5px;}
+.ann-sample{border:1px dashed #BFDBFE;background:#EFF6FF;color:var(--brand);border-radius:999px;padding:6px 10px;font-family:inherit;font-size:10px;font-weight:800;cursor:pointer;}
+.ann-list{display:flex;flex-direction:column;gap:8px;}
+.ann-list-card{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--border-light);border-radius:14px;padding:10px 11px;}
+.ann-list-card__thumb{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;font-size:17px;flex:none;}
+.ann-list-card__txt{flex:1;min-width:0;}
+.ann-list-card__txt b{display:block;font-size:11.5px;font-weight:900;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ann-list-card__txt span{display:block;font-size:9.5px;color:var(--text-tertiary);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ann-list-card__txt small{display:block;font-size:8.5px;font-weight:800;color:#059669;margin-top:3px;}
+.ann-list-card__actions{display:flex;gap:3px;flex:none;}
+.ann-list-card__actions .btn{width:28px;height:28px;padding:0;font-size:10px;}
+.ann-editor{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;align-items:start;}
+.ann-editor__form{min-width:0;}
+.ann-editor__preview{position:sticky;top:12px;}
+.ann-preview{min-height:190px;border-radius:18px;background:linear-gradient(135deg,#F8FAFC,#EEF2FF);border:1px dashed #C7D2FE;display:flex;align-items:center;justify-content:center;padding:14px;margin-bottom:7px;}
+.ann-preview-label{font-size:9px;font-weight:900;letter-spacing:.7px;text-transform:uppercase;color:var(--text-tertiary);margin-bottom:6px;}
+.ann-card{position:relative;width:100%;max-width:330px;border-radius:17px;padding:17px 34px 17px 16px;background:var(--ann-bg);color:var(--ann-color);font-family:var(--ann-font),sans-serif;display:flex;align-items:center;gap:10px;box-shadow:0 12px 28px rgba(15,23,42,.20);overflow:hidden;}
+.ann-card::after{content:'';position:absolute;right:-22px;top:-30px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.16);}
+.ann-card__art{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:18px;flex:none;}
+.ann-card__copy{min-width:0;flex:1;}
+.ann-card__copy b{display:block;font-size:15px;font-weight:900;letter-spacing:-.3px;line-height:1.2;}
+.ann-card__copy span{display:block;font-size:10px;font-weight:700;opacity:.88;margin-top:3px;line-height:1.35;}
+.ann-card__close{position:absolute;right:8px;top:8px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:var(--ann-color);font-size:9px;display:grid;place-items:center;}
+.ann-card.is-top{align-items:flex-start;}
+.ann-card.is-bottom{align-items:flex-end;}
+.ann-templates{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px;}
+.ann-tpl{display:flex;flex-direction:column;align-items:center;gap:3px;width:62px;border:1.5px solid var(--border-light);background:#fff;border-radius:11px;padding:7px 4px;font-family:inherit;font-size:8px;font-weight:800;color:var(--text-secondary);cursor:pointer;}
+.ann-tpl i{font-size:15px;}
+.ann-tpl.is-on{border-color:var(--brand);background:#EFF6FF;color:var(--brand);box-shadow:0 0 0 2px rgba(37,99,235,.10);}
+.ann-tpl--sale i{color:#F43F5E;}
+.ann-tpl--fresh i{color:#059669;}
+.ann-tpl--new i{color:#2563EB;}
+.ann-tpl--gift i{color:#DB2777;}
+.ann-tpl--simple i{color:#64748B;}
+.ann-days{display:flex;gap:6px;flex-wrap:wrap;}
+.ann-days label{display:flex;align-items:center;gap:4px;border:1px solid var(--border-light);border-radius:8px;padding:5px 7px;font-size:9px;font-weight:800;cursor:pointer;}
+.ann-days input{accent-color:var(--brand);}
+
+@media(max-width:1000px){.home-grid{grid-template-columns:1fr;}.ann-editor{grid-template-columns:1fr;}.ann-editor__preview{position:static;}}
+@media(max-width:700px){.kpi-grid{grid-template-columns:1fr 1fr;}.quick-actions-row{grid-template-columns:1fr;}.subnav{padding-bottom:10px;}}
+@media(max-width:430px){.kpi-card{padding:10px;}.kpi-card b{font-size:17px;}.kpi-card__top{font-size:8px;}.simple-bars{gap:4px;}.quick-action{padding:9px;}.ann-list-card__actions .btn{width:26px;height:26px;}}
+.bottom-nav__inner{grid-template-columns:repeat(6,minmax(0,1fr));}
+@media(max-width:520px){
+  .home-head .dash-head__actions{display:grid;grid-template-columns:1fr 1fr;width:100%;}
+  .home-head .dash-head__actions .btn{justify-content:center;padding-left:8px;padding-right:8px;}
+}</style>
 
 <div class="dash-gate" id="dashGate" hidden>
   <div class="dash-gate__card">
@@ -2295,6 +2398,16 @@ img, svg, video, canvas { max-width: 100%; }
           <label>Precio unitario *</label>
           <input type="number" id="productPrice" required min="0" step="0.01" placeholder="2100">
         </div>
+        <div class="form-field">
+          <label>Stock actual</label>
+          <input type="number" id="productStock" min="0" step="1" placeholder="Ej: 24">
+          <div class="form-hint" id="productStockHint">Se descuenta solo con cada venta.</div>
+        </div>
+        <div class="form-field">
+          <label>Alerta cuando queden</label>
+          <input type="number" id="productStockMin" min="1" step="1" placeholder="5">
+          <div class="form-hint">Te avisamos cuando el stock llegue a este número.</div>
+        </div>
         <div class="form-field form-field--full">
           <div class="oferta-switch">
             <div>
@@ -2337,6 +2450,102 @@ img, svg, video, canvas { max-width: 100%; }
       <div style="display:flex; gap:10px; margin-top:20px; justify-content:flex-end;">
         <button type="button" class="btn btn--ghost" onclick="Admin.closeModal('productFormModal')">Cancelar</button>
         <button type="submit" class="btn btn--primary"><i class="fa-solid fa-check"></i> Guardar producto</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: ANUNCIO PARA CLIENTES -->
+<div class="modal modal--lg" id="announcementModal">
+  <div class="modal__card">
+    <button class="modal__close" type="button" onclick="Admin.closeModal('announcementModal')"><i class="fa-solid fa-xmark"></i></button>
+    <h2 class="modal__title"><i class="fa-solid fa-bullhorn"></i> Anuncio para clientes</h2>
+    <p class="modal__subtitle">Se muestra como ventana emergente en la app del cliente, por unos segundos.</p>
+    <form id="announcementForm" onsubmit="Admin.saveAnnouncement(event)" autocomplete="off">
+      <input type="hidden" id="annId" value="">
+      <div class="ann-editor">
+        <div class="ann-editor__form">
+          <div class="form-field">
+            <label>Plantilla</label>
+            <div class="ann-templates" id="annTemplates"></div>
+          </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Título *</label>
+              <input type="text" id="annTitulo" required maxlength="38" placeholder="Ej: Hoy 20% en lácteos">
+            </div>
+            <div class="form-field">
+              <label>Texto</label>
+              <input type="text" id="annTexto" maxlength="80" placeholder="Solo para clientes ZUMA">
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Color principal</label>
+              <input type="color" id="annColor" value="#2563EB">
+            </div>
+            <div class="form-field">
+              <label>Color del texto</label>
+              <input type="color" id="annColorTexto" value="#FFFFFF">
+            </div>
+            <div class="form-field">
+              <label>Fuente</label>
+              <select id="annFuente">
+                <option value="Inter">Moderna</option>
+                <option value="Georgia">Clásica</option>
+                <option value="Trebuchet MS">Redonda</option>
+                <option value="Courier New">Mono</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Posición del texto</label>
+              <select id="annPosicion">
+                <option value="top">Arriba</option>
+                <option value="center" selected>Centro</option>
+                <option value="bottom">Abajo</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Duración (segundos)</label>
+              <input type="number" id="annDuracion" min="4" max="15" value="7">
+            </div>
+            <div class="form-field">
+              <label>Desde</label>
+              <input type="date" id="annDesde">
+            </div>
+            <div class="form-field">
+              <label>Hasta</label>
+              <input type="date" id="annHasta">
+            </div>
+            <div class="form-field">
+              <label>Activo</label>
+              <select id="annActivo"><option value="1">Sí</option><option value="0">No</option></select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label>Días de la semana</label>
+            <div class="ann-days">
+              <label><input type="checkbox" value="1" checked> Lun</label>
+              <label><input type="checkbox" value="2" checked> Mar</label>
+              <label><input type="checkbox" value="3" checked> Mié</label>
+              <label><input type="checkbox" value="4" checked> Jue</label>
+              <label><input type="checkbox" value="5" checked> Vie</label>
+              <label><input type="checkbox" value="6" checked> Sáb</label>
+              <label><input type="checkbox" value="0" checked> Dom</label>
+            </div>
+          </div>
+        </div>
+        <div class="ann-editor__preview">
+          <div class="ann-preview-label">Vista previa</div>
+          <div class="ann-preview" id="annPreview"></div>
+          <div class="form-hint">La ventana se cierra sola y no se repite todo el tiempo.</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px;">
+        <button type="button" class="btn btn--ghost" onclick="Admin.closeModal('announcementModal')">Cancelar</button>
+        <button type="submit" class="btn btn--primary"><i class="fa-solid fa-check"></i> Guardar anuncio</button>
       </div>
     </form>
   </div>
@@ -2606,6 +2815,8 @@ const CONFIG = {
     history: 'historial.json',
     ofertas: 'ofertas.json',
     config: 'config.json',
+    turnos: 'turnos.json',
+    anuncios: 'anuncios.json',
     cobros: 'cobros-caja',                    // carpeta: cobros-caja/AAAA-MM.json
     cierres: 'cobros-caja/cierres.json',      // cierres de caja de la tablet
   },
@@ -2631,7 +2842,8 @@ const CONTACT = {
    ESTADO
    ================================================================ */
 const state = {
-  section: 'dashboard',
+  section: 'home',
+  sub: { home: 'hoy', sales: 'todas', stock: 'alertas', employees: 'turnos', customers: 'resumen', settings: '' },
   loading: false,
   busy: false,
   products: [],
@@ -2644,6 +2856,8 @@ const state = {
   cierres: [],     // cierres de caja guardados desde la tablet
   ofertas: [],     // ofertas.json: propuestas de oferta y ofertas activas
   config: {},      // config.json del súper
+  shifts: [],      // turnos del personal
+  announcements: [], // anuncios para la app del cliente
   cajaMonth: null, // mes visible en la sección Caja
   cajaLoading: false,
   cajaError: null,
@@ -3780,7 +3994,7 @@ function normalizeUser(raw) {
     puntos: num(raw.puntos),
     compras: num(raw.compras),
     totalGastado: num(raw.totalGastado),
-    fechaRegistro: raw.fechaRegistro || null,
+    fechaRegistro: raw.fechaRegistro || raw.creado || raw.createdAt || raw.created_at || null,
     ultimaCompra: raw.ultimaCompra || null,
     /* Historial de compras que guarda la app del cliente en la cuenta */
     historial: Array.isArray(raw.historial) ? raw.historial : [],
@@ -3812,6 +4026,7 @@ function normalizeCajera(raw) {
     role: str(raw.role || 'cajera'),
     pin: str(raw.pin),
     activa: raw.activa !== false && raw.activo !== false,
+    puedeDescuento: raw.puedeDescuento === true || raw.puede_descuento === true,
   };
 }
 
@@ -3941,8 +4156,10 @@ async function loadAllData() {
       ghReadJSON(CONFIG.files.history),
       ghReadJSON(CONFIG.files.ofertas),
       ghReadJSON(CONFIG.files.config),
+      ghReadJSON(CONFIG.files.turnos),
+      ghReadJSON(CONFIG.files.anuncios),
     ]);
-    const [pRes, uRes, sRes, cRes, hRes, oRes, cfgRes] = results;
+    const [pRes, uRes, sRes, cRes, hRes, oRes, cfgRes, shRes, anRes] = results;
 
     state.products = (pRes.status === 'fulfilled' && Array.isArray(pRes.value.data))
       ? pRes.value.data.map(normalizeProduct).filter(Boolean) : [];
@@ -3962,6 +4179,11 @@ async function loadAllData() {
 
     state.config = (cfgRes.status === 'fulfilled' && cfgRes.value.data && typeof cfgRes.value.data === 'object')
       ? cfgRes.value.data : {};
+
+    state.shifts = (shRes.status === 'fulfilled' && Array.isArray(shRes.value.data))
+      ? shRes.value.data.filter(t => t && t.cajera) : [];
+    state.announcements = (anRes.status === 'fulfilled' && Array.isArray(anRes.value.data))
+      ? anRes.value.data.filter(a => a && a.id) : [];
 
     // Historial: si existe se usa como fuente; si no, se conserva el índice local
     // (guardamos el registro COMPLETO en memoria para poder descontar stock de
@@ -4164,16 +4386,79 @@ document.getElementById('scannerManualInput')?.addEventListener('keypress', (e) 
    ROUTER / RENDER
    ================================================================ */
 const SECTIONS = [
-  { id: 'dashboard', label: 'Dashboard',  short: 'Inicio',   icon: 'fa-gauge-high' },
-  { id: 'users',     label: 'Clientes',   short: 'Clientes', icon: 'fa-users' },
-  { id: 'products',  label: 'Productos',  short: 'Prod.',    icon: 'fa-box' },
-  { id: 'ofertas',   label: 'Ofertas',    short: 'Ofertas',  icon: 'fa-tags' },
-  { id: 'cajeras',   label: 'Cajeras',    short: 'Cajeras',  icon: 'fa-user-tie' },
-  { id: 'sales',     label: 'Ventas',     short: 'Ventas',   icon: 'fa-receipt' },
-  { id: 'caja',      label: 'Caja',       short: 'Caja',     icon: 'fa-cash-register' },
-  { id: 'history',   label: 'Historial',  short: 'Historial',icon: 'fa-clock-rotate-left' },
-  { id: 'settings',  label: 'Configuración', short: 'Config.', icon: 'fa-gear' },
+  { id: 'home',      label: 'Pantalla principal', short: 'Inicio',   icon: 'fa-gauge-high' },
+  { id: 'sales',     label: 'Ventas',             short: 'Ventas',   icon: 'fa-receipt' },
+  { id: 'stock',     label: 'Stock',              short: 'Stock',    icon: 'fa-boxes-stacked' },
+  { id: 'employees', label: 'Empleados / Caja',   short: 'Equipo',   icon: 'fa-user-clock' },
+  { id: 'customers', label: 'Clientes ZUMA',      short: 'Clientes', icon: 'fa-users' },
+  { id: 'settings',  label: 'Configuración',      short: 'Config.',  icon: 'fa-gear' },
 ];
+
+const SUBSECTIONS = {
+  home: [
+    { id: 'hoy',    label: 'Hoy' },
+    { id: 'semana', label: 'Semana' },
+    { id: 'mes',    label: 'Mes' },
+  ],
+  sales: [
+    { id: 'todas',    label: 'Todas' },
+    { id: 'dias',     label: 'Por día' },
+    { id: 'semana',   label: 'Por semana' },
+    { id: 'cajeras',  label: 'Por cajera' },
+    { id: 'anuladas', label: 'Anuladas' },
+    { id: 'historial',label: 'Historial' },
+  ],
+  stock: [
+    { id: 'alertas',   label: 'Alertas' },
+    { id: 'inventario',label: 'Inventario' },
+    { id: 'sinventas', label: 'Sin ventas' },
+    { id: 'ofertas',   label: 'Ofertas' },
+  ],
+  employees: [
+    { id: 'turnos',  label: 'Turnos' },
+    { id: 'ventas',  label: 'Ventas' },
+    { id: 'caja',    label: 'Caja' },
+    { id: 'permisos',label: 'Permisos' },
+  ],
+  customers: [
+    { id: 'resumen',  label: 'Resumen' },
+    { id: 'nuevos',   label: 'Nuevos' },
+    { id: 'top',      label: 'Top clientes' },
+    { id: 'anuncios', label: 'Anuncios' },
+  ],
+  settings: [],
+};
+
+const SECTION_ALIASES = {
+  dashboard: ['home', 'hoy'],
+  products: ['stock', 'inventario'],
+  ofertas: ['stock', 'ofertas'],
+  cajeras: ['employees', 'turnos'],
+  caja: ['employees', 'caja'],
+  users: ['customers', 'resumen'],
+  history: ['sales', 'historial'],
+  sales: ['sales', 'todas'],
+  home: ['home', 'hoy'],
+  stock: ['stock', 'alertas'],
+  employees: ['employees', 'turnos'],
+  customers: ['customers', 'resumen'],
+  settings: ['settings', ''],
+};
+
+function defaultSub(section) {
+  const list = SUBSECTIONS[section] || [];
+  return list.length ? list[0].id : '';
+}
+function setSection(id, sub) {
+  const pair = SECTION_ALIASES[id] || [id, defaultSub(id)];
+  state.section = pair[0];
+  state.sub[state.section] = sub || pair[1] || defaultSub(state.section);
+}
+function currentSub() {
+  const list = SUBSECTIONS[state.section] || [];
+  const cur = state.sub[state.section];
+  return list.some(s => s.id === cur) ? cur : defaultSub(state.section);
+}
 
 function renderSidebar() {
   const el = document.getElementById('sidebarNav');
@@ -4193,22 +4478,25 @@ function renderSidebar() {
   `).join('');
 }
 function badgeCount(id) {
-  if (id === 'users') return `<span class="nav-item__badge">${state.users.length}</span>`;
-  if (id === 'products') return `<span class="nav-item__badge">${state.products.length}</span>`;
-  if (id === 'cajeras') return `<span class="nav-item__badge">${state.cajeras.length}</span>`;
-  if (id === 'ofertas') {
-    const pend = state.ofertas.filter(o => o.estado === 'pendiente').length;
-    if (!pend) return '<span class="nav-item__badge">0</span>';
-    return `<span class="nav-item__badge" style="background:var(--brand);color:#fff;">${pend}</span>`;
+  if (id === 'customers') return `<span class="nav-item__badge">${state.users.length}</span>`;
+  if (id === 'stock') {
+    const low = state.products.filter(p => {
+      const s = stockDe(p);
+      return s && s.disponible <= (p.stockMin || 5);
+    }).length;
+    return `<span class="nav-item__badge" ${low ? 'style="background:#DC2626;color:#fff;"' : ''}>${low}</span>`;
   }
-  if (id === 'sales') return `<span class="nav-item__badge">${state.sales.length}</span>`;
-  if (id === 'caja') {
-    const n = cobrosDeMes(curMonthKey()).length;
-    return `<span class="nav-item__badge">${n}</span>`;
+  if (id === 'employees') {
+    const active = (state.shifts || []).filter(t => t.activo && t.inicio && isToday(t.inicio)).length;
+    return `<span class="nav-item__badge" ${active ? 'style="background:#059669;color:#fff;"' : ''}>${active}</span>`;
   }
-  if (id === 'history') {
-    const pending = pendingMonths();
-    return `<span class="nav-item__badge" ${pending.length ? 'style="background:var(--brand);color:#fff;"' : ''}>${Object.keys(state.histIndex).length}${pending.length ? '!' : ''}</span>`;
+  if (id === 'sales') {
+    const hoy = state.sales.filter(s => isToday(s.fecha)).length;
+    return `<span class="nav-item__badge">${hoy}</span>`;
+  }
+  if (id === 'home') {
+    const pend = pendingMonths().length;
+    return pend ? `<span class="nav-item__badge" style="background:var(--amber);color:#fff;">!</span>` : '';
   }
   return '';
 }
@@ -4224,16 +4512,23 @@ function pendingMonths() {
 }
 function renderTopbar() {
   const s = SECTIONS.find(x => x.id === state.section) || SECTIONS[0];
-  const sub = {
-    dashboard: monthLabel(state.dashMonth || curMonthKey()),
-    history: state.histYear ? String(state.histYear) : String(new Date().getFullYear()),
-  }[s.id];
+  const list = SUBSECTIONS[s.id] || [];
+  const sub = list.find(x => x.id === currentSub());
   document.getElementById('topbarTitle').innerHTML =
     '<i class="fa-solid ' + s.icon + '"></i><span>' + s.label + '</span>' +
-    (sub ? '<span class="topbar__sub">' + escapeHtml(sub) + '</span>' : '');
+    (sub ? '<span class="topbar__sub">' + sub.label + '</span>' : '');
 }
+
+function renderSubnav() {
+  const list = SUBSECTIONS[state.section] || [];
+  if (!list.length) return '';
+  return '<div class="subnav">' + list.map(s =>
+    '<button class="subnav__tab' + (s.id === currentSub() ? ' is-on' : '') + '" type="button" data-action="sub" data-sub="' + s.id + '">' +
+      s.label + '</button>'
+  ).join('') + '</div>';
+}
+
 function renderContent() {
-  // Guardamos el foco actual ANTES de re-renderizar
   const active = document.activeElement;
   const activeId = active && active.id ? active.id : null;
   let selStart = null, selEnd = null;
@@ -4242,20 +4537,18 @@ function renderContent() {
   }
 
   const el = document.getElementById('adminContent');
+  let body = '';
   switch (state.section) {
-    case 'dashboard': el.innerHTML = renderDashboard(); break;
-    case 'users':     el.innerHTML = renderUsers();     break;
-    case 'products':  el.innerHTML = renderProducts();  break;
-    case 'ofertas':   el.innerHTML = renderOfertas();   break;
-    case 'cajeras':   el.innerHTML = renderCajeras();   break;
-    case 'sales':     el.innerHTML = renderSales();     break;
-    case 'caja':      el.innerHTML = renderCaja();      break;
-    case 'history':   el.innerHTML = renderHistory();   break;
-    case 'settings':  el.innerHTML = renderSettings();  break;
-    default:          el.innerHTML = renderDashboard();
+    case 'home':      body = renderHomeGroup();      break;
+    case 'sales':     body = renderSalesGroup();     break;
+    case 'stock':     body = renderStockGroup();     break;
+    case 'employees': body = renderEmployeesGroup(); break;
+    case 'customers': body = renderCustomersGroup(); break;
+    case 'settings':  body = renderSettings();       break;
+    default:          body = renderHomeGroup();
   }
+  el.innerHTML = renderSubnav() + body;
 
-  // Restauramos foco + posición del cursor
   if (activeId) {
     const restored = document.getElementById(activeId);
     if (restored) {
@@ -4289,6 +4582,498 @@ function salesMonths() {
   if (!set.size) set.add(curMonthKey());
   return Array.from(set).sort().reverse();
 }
+
+﻿/* ================================================================
+   SECCIONES NUEVAS · PRINCIPAL, VENTAS, STOCK, EQUIPO, CLIENTES
+   ================================================================ */
+const ESTADOS_ANULADA = ['cancelada', 'cancelado', 'anulada', 'anulado'];
+function ventaAnulada(s) {
+  return ESTADOS_ANULADA.indexOf(str(s && s.estado).toLowerCase()) > -1;
+}
+function ventaValida(s) { return s && !ventaAnulada(s); }
+function ventasHoy() {
+  return state.sales.filter(s => ventaValida(s) && isToday(s.fecha));
+}
+function ventasDesde(desde) {
+  return state.sales.filter(s => ventaValida(s) && new Date(s.fecha) >= desde);
+}
+function ventasMesActual() {
+  return monthSales(state.sales.filter(ventaValida), curMonthKey());
+}
+function totalVentas(list) {
+  return (list || []).reduce((a, s) => a + num(s.total), 0);
+}
+function tickets(list) { return (list || []).length; }
+function promedioTicket(list) {
+  return list && list.length ? totalVentas(list) / list.length : 0;
+}
+function clienteNombre(s) {
+  const c = (s && s.cliente) || {};
+  return [c.nombre, c.apellido].filter(Boolean).join(' ') || 'Consumidor final';
+}
+function productoTop(list) {
+  const map = {};
+  (list || []).forEach(s => (s.items || []).forEach(it => {
+    const id = str(it.codigo || it.id || it.productId || it.nombre || it.name);
+    if (!id) return;
+    if (!map[id]) map[id] = { id, nombre: str(it.nombre || it.name || id), qty: 0, total: 0 };
+    const q = num(it.cantidad || it.qty);
+    map[id].qty += q;
+    map[id].total += num(it.subtotal) || num(it.precio || it.price) * q;
+  }));
+  return Object.values(map).sort((a, b) => b.qty - a.qty)[0] || null;
+}
+function cajaPorMedio(list) {
+  const out = { efectivo: 0, qr: 0, tarjeta: 0 };
+  const hoy = curMonthKey();
+  const cobros = cobrosDeMes(hoy).filter(c => isToday(c.fecha));
+  if (cobros.length) {
+    cobros.forEach(c => {
+      const m = str(c.metodo).toLowerCase();
+      const v = num(c.total);
+      if (m === 'efectivo') out.efectivo += v;
+      else if (m === 'tarjeta') out.tarjeta += v;
+      else out.qr += v;
+    });
+  } else {
+    (list || []).forEach(s => {
+      const m = metodoDeVenta(s);
+      if (m === 'efectivo') out.efectivo += num(s.total);
+      else if (m === 'tarjeta') out.tarjeta += num(s.total);
+      else out.qr += num(s.total);
+    });
+  }
+  return out;
+}
+function serieUltimosDias(dias) {
+  const out = [];
+  for (let i = dias - 1; i >= 0; i--) {
+    const d = daysAgo(i);
+    const key = dayKey(d);
+    const total = state.sales.filter(s => ventaValida(s) && dayKey(new Date(s.fecha)) === key)
+      .reduce((a, s) => a + num(s.total), 0);
+    out.push({ label: d.toLocaleDateString('es-AR', { weekday: 'short' }).replace('.', ''), date: d, total });
+  }
+  return out;
+}
+function serieMesActual() {
+  const days = daysInMonth(curMonthKey());
+  const out = [];
+  for (let i = 1; i <= days; i++) {
+    const key = curMonthKey() + '-' + String(i).padStart(2, '0');
+    const total = state.sales.filter(s => ventaValida(s) && dayKey(new Date(s.fecha)) === key)
+      .reduce((a, s) => a + num(s.total), 0);
+    out.push({ label: (i === 1 || i % 5 === 0) ? String(i) : '', date: new Date(curMonthKey() + '-' + String(i).padStart(2, '0') + 'T12:00:00'), total });
+  }
+  return out;
+}
+function barrasSimples(serie, altura) {
+  const max = Math.max.apply(null, serie.map(x => x.total).concat([1]));
+  return '<div class="simple-bars" style="--bars-h:' + (altura || 110) + 'px;">' +
+    serie.map(x => '<div class="simple-bar"><div class="simple-bar__col" title="' + escapeHtml(x.date.toLocaleDateString('es-AR')) + ' · ' + formatPrice(x.total) + '"><span style="height:' + Math.max(3, Math.round(x.total / max * 100)) + '%;"></span></div><small>' + escapeHtml(x.label) + '</small></div>').join('') +
+    '</div>';
+}
+function cardKpi(label, value, sub, icon, tone) {
+  return '<div class="kpi-card' + (tone ? ' kpi-card--' + tone : '') + '">' +
+    '<div class="kpi-card__top"><span class="kpi-card__icon"><i class="fa-solid ' + icon + '"></i></span><span>' + label + '</span></div>' +
+    '<b>' + value + '</b><small>' + sub + '</small></div>';
+}
+function emptyMini(icon, title, desc) {
+  return '<div class="empty-mini"><i class="fa-solid ' + icon + '"></i><b>' + title + '</b><span>' + desc + '</span></div>';
+}
+function ultimaVentaProducto(id) {
+  let max = null;
+  state.sales.forEach(s => {
+    if (!ventaValida(s)) return;
+    if ((s.items || []).some(it => itemProductId(it) === id)) {
+      const t = new Date(s.fecha).getTime();
+      if (!max || t > max) max = t;
+    }
+  });
+  return max;
+}
+function dayKey(value) {
+  const d = value instanceof Date ? value : new Date(value);
+  if (isNaN(d)) return '';
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function fmtHora(value) {
+  const d = new Date(value);
+  if (isNaN(d)) return '—';
+  return d.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+}
+function fmtFechaHora(value) {
+  const d = new Date(value);
+  if (isNaN(d)) return '—';
+  return d.toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' });
+}
+
+function renderHomeGroup() {
+  const sub = currentSub();
+  const today = ventasHoy();
+  const week = ventasDesde(startOfWeek());
+  const month = ventasMesActual();
+  const period = sub === 'mes' ? month : sub === 'semana' ? week : today;
+  const label = sub === 'mes' ? monthLabel(curMonthKey()) : sub === 'semana' ? 'Esta semana' : 'Hoy';
+  const total = totalVentas(period);
+  const count = tickets(period);
+  const top = productoTop(period);
+  const cash = cajaPorMedio(today);
+  const serie = sub === 'mes' ? serieMesActual() : serieUltimosDias(7);
+  const bestDay = serie.slice().sort((a, b) => b.total - a.total)[0];
+  return `
+    <div class="dash-head home-head">
+      <div class="dash-head__info">
+        <div class="dash-head__title"><i class="fa-solid fa-gauge-high"></i> ${sub === 'hoy' ? 'Así está el súper hoy' : 'Resumen de ' + label.toLowerCase()}</div>
+        <div class="dash-head__sub"><i class="fa-regular fa-calendar"></i> ${new Date().toLocaleDateString('es-AR', { weekday: 'long', day: '2-digit', month: 'long' })}</div>
+      </div>
+      <div class="dash-head__actions">
+        <button class="btn btn--primary btn--sm" data-action="go" data-id="sales"><i class="fa-solid fa-chart-simple"></i> Ver ventas</button>
+        <button class="btn btn--secondary btn--sm" data-action="go" data-id="stock"><i class="fa-solid fa-boxes-stacked"></i> Cargar stock</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      ${cardKpi('Ventas de ' + label.toLowerCase(), formatPrice(total), count + (count === 1 ? ' ticket' : ' tickets'), 'fa-sack-dollar', 'blue')}
+      ${cardKpi('Esta semana', formatPrice(totalVentas(week)), tickets(week) + ' tickets', 'fa-calendar-week', 'violet')}
+      ${cardKpi('Este mes', formatPrice(totalVentas(month)), tickets(month) + ' tickets', 'fa-calendar-days', 'green')}
+      ${cardKpi('Ticket promedio', formatPrice(promedioTicket(period)), 'de ' + label.toLowerCase(), 'fa-receipt', 'amber')}
+    </div>
+
+    <div class="home-grid">
+      <div class="card home-chart-card">
+        <div class="card__header">
+          <div class="card__title"><i class="fa-solid fa-chart-column"></i> ${sub === 'mes' ? 'Ventas del mes' : 'Últimos 7 días'}</div>
+          <span class="badge badge--gray">${sub === 'mes' ? 'Por día' : 'Semana'}</span>
+        </div>
+        <div class="card__body">
+          <div class="chart-total">${formatPrice(total)}<small>${label} · ${bestDay && bestDay.total ? 'mejor día ' + bestDay.date.toLocaleDateString('es-AR', { day: '2-digit', month: 'short' }) : 'sin ventas'}</small></div>
+          ${barrasSimples(serie, 120)}
+        </div>
+      </div>
+
+      <div class="home-side">
+        <div class="card">
+          <div class="card__header"><div class="card__title"><i class="fa-solid fa-trophy"></i> Producto más vendido</div><span class="badge badge--amber">${label}</span></div>
+          <div class="card__body">
+            ${top ? `<div class="top-product"><div class="top-product__ico"><i class="fa-solid fa-basket-shopping"></i></div><div><b>${escapeHtml(top.nombre)}</b><span>${top.qty} unidades · ${formatPrice(top.total)}</span></div></div>` : emptyMini('fa-basket-shopping', 'Todavía no hay ventas', 'Cuando vendas, vas a ver acá el producto estrella.')}
+          </div>
+        </div>
+        <div class="card">
+          <div class="card__header"><div class="card__title"><i class="fa-solid fa-cash-register"></i> Caja actual</div><span class="badge badge--green">Hoy</span></div>
+          <div class="card__body cash-mini">
+            <div class="cash-mini__row"><span><i class="fa-solid fa-money-bill-wave"></i> Efectivo</span><b>${formatPrice(cash.efectivo)}</b></div>
+            <div class="cash-mini__row"><span><i class="fa-solid fa-qrcode"></i> QR / transferencia</span><b>${formatPrice(cash.qr)}</b></div>
+            <div class="cash-mini__row"><span><i class="fa-solid fa-credit-card"></i> Tarjeta</span><b>${formatPrice(cash.tarjeta)}</b></div>
+            <div class="cash-mini__total"><span>Total de hoy</span><b>${formatPrice(cash.efectivo + cash.qr + cash.tarjeta)}</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quick-actions-row">
+      <button class="quick-action" data-action="go" data-id="employees"><i class="fa-solid fa-user-clock"></i><span>Quién está de turno</span><b>${(state.shifts || []).filter(t => t.activo && t.inicio && isToday(t.inicio)).length} activos</b></button>
+      <button class="quick-action" data-action="go" data-id="customers"><i class="fa-solid fa-user-plus"></i><span>Clientes nuevos hoy</span><b>${state.users.filter(u => u.fechaRegistro && isToday(u.fechaRegistro)).length}</b></button>
+      <button class="quick-action" onclick="Admin.openAnnouncements()"><i class="fa-solid fa-bullhorn"></i><span>Anuncio para clientes</span><b>${state.announcements.filter(a => a.activo !== false).length} activos</b></button>
+    </div>
+  `;
+}
+
+function renderSalesGroup() {
+  const sub = currentSub();
+  if (sub === 'todas') return renderSales();
+  if (sub === 'historial') return renderHistory();
+  if (sub === 'dias') {
+    const serie = serieUltimosDias(14);
+    const rows = serie.slice().reverse().map(x => {
+      const list = state.sales.filter(s => ventaValida(s) && dayKey(new Date(s.fecha)) === dayKey(x.date));
+      return `<tr><td><b>${x.date.toLocaleDateString('es-AR', { weekday: 'short', day: '2-digit', month: 'short' })}</b></td><td>${tickets(list)}</td><td>${formatPrice(totalVentas(list))}</td><td>${list.length ? formatPrice(promedioTicket(list)) : '—'}</td></tr>`;
+    }).join('');
+    return `<div class="dash-head"><div class="dash-head__info"><div class="dash-head__title"><i class="fa-solid fa-calendar-days"></i> Ventas por día</div><div class="dash-head__sub">Últimos 14 días</div></div></div>
+      <div class="card"><div class="card__body">${barrasSimples(serie, 130)}</div></div>
+      <div class="card" style="margin-top:16px;"><div class="card__body" style="padding:0;"><div class="table-wrap"><table class="data-table"><thead><tr><th>Día</th><th>Tickets</th><th>Vendido</th><th>Promedio</th></tr></thead><tbody>${rows}</tbody></table></div></div></div>`;
+  }
+  if (sub === 'semana') {
+    const semanas = [];
+    for (let i = 7; i >= 0; i--) {
+      const ini = new Date(startOfWeek());
+      ini.setDate(ini.getDate() - i * 7);
+      const fin = new Date(ini);
+      fin.setDate(fin.getDate() + 7);
+      const list = state.sales.filter(s => ventaValida(s) && new Date(s.fecha) >= ini && new Date(s.fecha) < fin);
+      semanas.push({ ini, list });
+    }
+    const rows = semanas.slice().reverse().map(x => `<tr><td><b>Semana del ${x.ini.toLocaleDateString('es-AR', { day: '2-digit', month: 'short' })}</b></td><td>${tickets(x.list)}</td><td>${formatPrice(totalVentas(x.list))}</td><td>${x.list.length ? formatPrice(promedioTicket(x.list)) : '—'}</td></tr>`).join('');
+    const serie = semanas.map(x => ({ label: x.ini.toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit' }), date: x.ini, total: totalVentas(x.list) }));
+    return `<div class="dash-head"><div class="dash-head__info"><div class="dash-head__title"><i class="fa-solid fa-calendar-week"></i> Ventas por semana</div><div class="dash-head__sub">Últimas 8 semanas</div></div></div>
+      <div class="card"><div class="card__body">${barrasSimples(serie, 130)}</div></div>
+      <div class="card" style="margin-top:16px;"><div class="card__body" style="padding:0;"><div class="table-wrap"><table class="data-table"><thead><tr><th>Semana</th><th>Tickets</th><th>Vendido</th><th>Promedio</th></tr></thead><tbody>${rows}</tbody></table></div></div></div>`;
+  }
+  if (sub === 'cajeras') {
+    const names = {};
+    state.sales.filter(ventaValida).forEach(s => { const n = s.cajera || 'Sin asignar'; if (!names[n]) names[n] = []; names[n].push(s); });
+    const rows = Object.keys(names).sort((a, b) => totalVentas(names[b]) - totalVentas(names[a])).map(n => {
+      const list = names[n];
+      const hoy = list.filter(s => isToday(s.fecha));
+      return `<tr><td><b>${escapeHtml(n)}</b></td><td>${tickets(hoy)}</td><td>${formatPrice(totalVentas(hoy))}</td><td>${tickets(list)}</td><td>${formatPrice(totalVentas(list))}</td></tr>`;
+    }).join('');
+    return `<div class="dash-head"><div class="dash-head__info"><div class="dash-head__title"><i class="fa-solid fa-user-tie"></i> Ventas por cajera</div><div class="dash-head__sub">Hoy y acumulado</div></div></div>
+      <div class="card"><div class="card__body" style="padding:0;"><div class="table-wrap"><table class="data-table"><thead><tr><th>Cajera</th><th>Hoy tickets</th><th>Hoy vendido</th><th>Total tickets</th><th>Total vendido</th></tr></thead><tbody>${rows || '<tr><td colspan="5">Sin ventas todavía</td></tr>'}</tbody></table></div></div></div>`;
+  }
+  const anuladas = state.sales.filter(ventaAnulada);
+  const rows = anuladas.map(s => `<tr data-action="sale" data-id="${escapeHtml(s.id)}"><td><b>${escapeHtml(s.id)}</b></td><td>${fmtFechaHora(s.fecha)}</td><td>${escapeHtml(s.cajera || '—')}</td><td>${formatPrice(s.total)}</td><td><span class="badge badge--red">Anulada</span></td></tr>`).join('');
+  return `<div class="dash-head"><div class="dash-head__info"><div class="dash-head__title"><i class="fa-solid fa-ban"></i> Tickets anulados</div><div class="dash-head__sub">${anuladas.length} registrados</div></div></div>
+    <div class="card"><div class="card__body" style="padding:0;">${anuladas.length ? '<div class="table-wrap"><table class="data-table"><thead><tr><th>Ticket</th><th>Fecha</th><th>Cajera</th><th>Total</th><th>Estado</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : emptyMini('fa-circle-check', 'No hay tickets anulados', 'Todo lo vendido está confirmado.')}</div></div>`;
+}
+
+function renderStockGroup() {
+  const sub = currentSub();
+  if (sub === 'ofertas') return renderOfertas();
+  const conStock = state.products.map(p => ({ p, s: stockDe(p) })).filter(x => x.s);
+  const low = conStock.filter(x => x.s.disponible <= (x.p.stockMin || 5));
+  const sinCargar = state.products.filter(p => !stockDe(p));
+  if (sub === 'inventario') {
+    const rows = state.products.slice().sort((a, b) => a.name.localeCompare(b.name)).map(p => {
+      const s = stockDe(p);
+      return `<tr><td><b>${escapeHtml(p.name)}</b><div class="data-table__secondary">${escapeHtml(p.id)}</div></td><td>${formatPrice(p.price)}</td><td>${s ? s.disponible : '<span class="badge badge--gray">Sin cargar</span>'}</td><td>${p.stockMin || 5}</td><td><button class="btn btn--sm btn--secondary" data-action="product" data-id="${escapeHtml(p.id)}"><i class="fa-solid fa-pen"></i> Editar</button></td></tr>`;
+    }).join('');
+    return `<div class="dash-head"><div class="dash-head__info"><div class="dash-head__title"><i class="fa-solid fa-boxes-stacked"></i> Inventario</div><div class="dash-head__sub">${state.products.length} productos · ${low.length} con stock bajo</div></div><div class="dash-head__actions"><button class="btn btn--primary" onclick="Admin.openProductForm()"><i class="fa-solid fa-plus"></i> Nuevo producto</button></div></div>
+      <div class="card"><div class="card__body" style="padding:0;"><div class="table-wrap"><table class="data-table"><thead><tr><th>Producto</th><th>Precio</th><th>Stock</th><th>Alerta</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div></div>`;
+  }
+  if (sub === 'sinventas') {
+    const limite = daysAgo(14);
+    const rows = state.products.map(p => ({ p, last: ultimaVentaProducto(p.id) })).filter(x => !x.last || x.last < limite.getTime()).sort((a, b) => (a.last || 0) - (b.last || 0)).map(x => `<tr><td><b>${escapeHtml(x.p.name)}</b></td><td>${x.last ? new Date(x.last).toLocaleDateString('es-AR') : 'Nunca'}</td><td>${formatPrice(x.p.price)}</td><td><button class="btn btn--sm btn--secondary" data-action="product" data-id="${escapeHtml(x.p.id)}"><i class="fa-solid fa-pen"></i> Editar</button></td></tr>`).join('');
+    return `<div class="dash-head"><div class="dash-head__info"><div class="dash-head__title"><i class="fa-solid fa-box-open"></i> Productos sin ventas</div><div class="dash-head__sub">Sin movimiento en los últimos 14 días</div></div></div>
+      <div class="card"><div class="card__body" style="padding:0;">${rows ? '<div class="table-wrap"><table class="data-table"><thead><tr><th>Producto</th><th>Última venta</th><th>Precio</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' : emptyMini('fa-chart-line', 'Todo se está vendiendo', 'No hay productos frenados hace 14 días.')}</div></div>`;
+  }
+  const lowRows = low.slice().sort((a, b) => a.s.disponible - b.s.disponible).map(x => `<tr><td><b>${escapeHtml(x.p.name)}</b></td><td><span class="badge ${x.s.disponible <= 0 ? 'badge--red' : 'badge--amber'}">${x.s.disponible <= 0 ? 'Sin stock' : x.s.disponible + ' u.'}</span></td><td>${x.p.stockMin || 5}</td><td><button class="btn btn--sm btn--secondary" data-action="product" data-id="${escapeHtml(x.p.id)}"><i class="fa-solid fa-plus"></i> Cargar</button></td></tr>`).join('');
+  return `<div class="dash-head"><div class="dash-head__info"><div class="dash-head__title"><i class="fa-solid fa-triangle-exclamation"></i> Alertas de stock</div><div class="dash-head__sub">${low.length} productos necesitan atención</div></div><div class="dash-head__actions"><button class="btn btn--primary btn--sm" data-action="sub" data-sub="inventario"><i class="fa-solid fa-plus"></i> Cargar stock</button></div></div>
+    <div class="kpi-grid"><div class="kpi-card kpi-card--red"><div class="kpi-card__top"><span class="kpi-card__icon"><i class="fa-solid fa-triangle-exclamation"></i></span>Stock bajo</div><b>${low.length}</b><small>Con alerta</small></div><div class="kpi-card kpi-card--amber"><div class="kpi-card__top"><span class="kpi-card__icon"><i class="fa-solid fa-box-open"></i></span>Sin cargar</div><b>${sinCargar.length}</b><small>Productos</small></div></div>
+    <div class="card"><div class="card__body" style="padding:0;">${lowRows ? '<div class="table-wrap"><table class="data-table"><thead><tr><th>Producto</th><th>Quedan</th><th>Alerta</th><th></th></tr></thead><tbody>' + lowRows + '</tbody></table></div>' : emptyMini('fa-circle-check', 'Stock al día', 'No hay productos por agotarse.')}</div></div>`;
+}
+
+function renderEmployeesGroup() {
+  const sub = currentSub();
+  if (sub === 'caja') return renderCaja();
+  if (sub === 'permisos') {
+    const rows = state.cajeras.map(c => `<tr><td><b>${escapeHtml(c.nombre)}</b><div class="data-table__secondary">${escapeHtml(c.usuario || '')}</div></td><td>${c.role === 'pos' ? 'Punto' : 'Cajera'}</td><td>${c.puedeDescuento ? '<span class="badge badge--green">Sí</span>' : '<span class="badge badge--gray">No</span>'}</td><td><button class="btn btn--sm ${c.puedeDescuento ? 'btn--secondary' : 'btn--primary'}" data-action="toggleDiscount" data-id="${escapeHtml(String(c.id))}">${c.puedeDescuento ? 'Quitar permiso' : 'Dar permiso'}</button></td></tr>`).join('');
+    return `<div class="dash-head"><div class="dash-head__info"><div class="dash-head__title"><i class="fa-solid fa-key"></i> Permisos de descuento</div><div class="dash-head__sub">Quién puede aplicar descuentos en la caja</div></div></div>
+      <div class="card"><div class="card__body" style="padding:0;">${rows ? '<div class="table-wrap"><table class="data-table"><thead><tr><th>Cajera</th><th>Rol</th><th>Descuento</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' : emptyMini('fa-user-tie', 'No hay cajeras', 'Creá una cuenta desde Cajeras.')}</div></div>`;
+  }
+  const today = ventasHoy();
+  if (sub === 'ventas') {
+    const names = {};
+    today.forEach(s => { const n = s.cajera || 'Sin asignar'; names[n] = names[n] || []; names[n].push(s); });
+    const rows = Object.keys(names).sort((a, b) => totalVentas(names[b]) - totalVentas(names[a])).map(n => `<tr><td><b>${escapeHtml(n)}</b></td><td>${tickets(names[n])}</td><td>${formatPrice(totalVentas(names[n]))}</td></tr>`).join('');
+    return `<div class="dash-head"><div class="dash-head__info"><div class="dash-head__title"><i class="fa-solid fa-chart-simple"></i> Ventas por cajera</div><div class="dash-head__sub">Hoy · ${formatPrice(totalVentas(today))}</div></div></div>
+      <div class="card"><div class="card__body" style="padding:0;"><div class="table-wrap"><table class="data-table"><thead><tr><th>Cajera</th><th>Tickets</th><th>Vendido</th></tr></thead><tbody>${rows || '<tr><td colspan="3">Todavía no hay ventas hoy</td></tr>'}</tbody></table></div></div></div>`;
+  }
+  const activos = (state.shifts || []).filter(t => t.activo && t.inicio && isToday(t.inicio));
+  const rows = activos.map(t => {
+    const ventas = today.filter(s => s.cajera === t.cajera);
+    return `<tr><td><b>${escapeHtml(t.cajera)}</b></td><td>${t.caja ? escapeHtml(t.caja) : '—'}</td><td>${t.inicio ? fmtHora(t.inicio) : '—'}</td><td>${tickets(ventas)}</td><td>${formatPrice(totalVentas(ventas))}</td><td><button class="btn btn--sm btn--secondary" data-action="cerrarCaja" data-name="${escapeHtml(t.cajera)}"><i class="fa-solid fa-cash-register"></i> Cerrar caja</button></td></tr>`;
+  }).join('');
+  return `<div class="dash-head"><div class="dash-head__info"><div class="dash-head__title"><i class="fa-solid fa-user-clock"></i> Turnos de hoy</div><div class="dash-head__sub">${activos.length} personas en turno</div></div><div class="dash-head__actions"><button class="btn btn--primary btn--sm" data-action="go" data-id="employees"><i class="fa-solid fa-cash-register"></i> Ir a Caja</button></div></div>
+    <div class="card"><div class="card__body" style="padding:0;">${rows ? '<div class="table-wrap"><table class="data-table"><thead><tr><th>Cajera</th><th>Caja</th><th>Entró</th><th>Tickets</th><th>Vendido</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' : emptyMini('fa-clock', 'No hay turnos abiertos', 'Cuando una cajera entra a Caja o Punto, aparece acá.')}</div></div>`;
+}
+
+function renderCustomersGroup() {
+  const sub = currentSub();
+  if (sub === 'anuncios') return renderAnnouncements();
+  if (sub === 'nuevos') {
+    const nuevos = state.users.filter(u => u.fechaRegistro && isToday(u.fechaRegistro));
+    const rows = nuevos.map(u => `<tr><td><b>${escapeHtml([u.nombre, u.apellido].filter(Boolean).join(' '))}</b></td><td>${escapeHtml(u.dni || '—')}</td><td>${escapeHtml(u.celular || '—')}</td><td>${fmtHora(u.fechaRegistro)}</td></tr>`).join('');
+    return `<div class="dash-head"><div class="dash-head__info"><div class="dash-head__title"><i class="fa-solid fa-user-plus"></i> Clientes nuevos</div><div class="dash-head__sub">${nuevos.length} hoy</div></div></div>
+      <div class="card"><div class="card__body" style="padding:0;">${rows ? '<div class="table-wrap"><table class="data-table"><thead><tr><th>Cliente</th><th>DNI</th><th>Celular</th><th>Se sumó</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : emptyMini('fa-user-plus', 'Todavía no hay clientes nuevos hoy', 'Cuando se registren en Zuma, aparecen acá.')}</div></div>`;
+  }
+  if (sub === 'top') {
+    const top = state.users.slice().sort((a, b) => num(b.totalGastado) - num(a.totalGastado)).slice(0, 20);
+    const rows = top.map((u, i) => `<tr><td><span class="rank">${i + 1}</span></td><td><b>${escapeHtml([u.nombre, u.apellido].filter(Boolean).join(' '))}</b><div class="data-table__secondary">${escapeHtml(u.dni || '')}</div></td><td>${u.compras || 0}</td><td>${formatPrice(u.totalGastado)}</td></tr>`).join('');
+    return `<div class="dash-head"><div class="dash-head__info"><div class="dash-head__title"><i class="fa-solid fa-ranking-star"></i> Clientes que más compran</div><div class="dash-head__sub">Ranking por gasto acumulado</div></div></div>
+      <div class="card"><div class="card__body" style="padding:0;">${rows ? '<div class="table-wrap"><table class="data-table"><thead><tr><th>#</th><th>Cliente</th><th>Compras</th><th>Gastado</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : emptyMini('fa-users', 'Sin clientes todavía', 'El ranking aparece cuando se registren.')}</div></div>`;
+  }
+  const nuevosHoy = state.users.filter(u => u.fechaRegistro && isToday(u.fechaRegistro)).length;
+  const top = state.users.slice().sort((a, b) => num(b.totalGastado) - num(a.totalGastado))[0];
+  return `<div class="dash-head"><div class="dash-head__info"><div class="dash-head__title"><i class="fa-solid fa-users"></i> Clientes ZUMA</div><div class="dash-head__sub">${state.users.length} clientes registrados</div></div><div class="dash-head__actions"><button class="btn btn--secondary btn--sm" onclick="Admin.openAnnouncementSample('lacteos')"><i class="fa-solid fa-bolt"></i> Promo rápida</button><button class="btn btn--primary btn--sm" onclick="Admin.openAnnouncementForm()"><i class="fa-solid fa-bullhorn"></i> Crear anuncio</button></div></div>
+    <div class="kpi-grid"><div class="kpi-card kpi-card--blue"><div class="kpi-card__top"><span class="kpi-card__icon"><i class="fa-solid fa-user-plus"></i></span>Nuevos hoy</div><b>${nuevosHoy}</b><small>Clientes ZUMA</small></div><div class="kpi-card kpi-card--green"><div class="kpi-card__top"><span class="kpi-card__icon"><i class="fa-solid fa-users"></i></span>Total clientes</div><b>${state.users.length}</b><small>Registrados</small></div><div class="kpi-card kpi-card--amber"><div class="kpi-card__top"><span class="kpi-card__icon"><i class="fa-solid fa-crown"></i></span>Mejor cliente</div><b style="font-size:16px;">${top ? escapeHtml(top.nombre || '—') : '—'}</b><small>${top ? formatPrice(top.totalGastado) : 'Sin compras'}</small></div></div>
+    <div class="home-grid"><div class="card"><div class="card__header"><div class="card__title"><i class="fa-solid fa-seedling"></i> Nuevos de hoy</div><button class="btn btn--sm btn--ghost" data-action="sub" data-sub="nuevos">Ver todos</button></div><div class="card__body">${state.users.filter(u => u.fechaRegistro && isToday(u.fechaRegistro)).slice(0, 5).map(u => '<div class="mini-row"><b>' + escapeHtml([u.nombre, u.apellido].filter(Boolean).join(' ')) + '</b><span>' + fmtHora(u.fechaRegistro) + '</span></div>').join('') || emptyMini('fa-user-plus', 'Sin clientes nuevos hoy', 'Probá con una promo para atraerlos.')}</div></div><div class="card"><div class="card__header"><div class="card__title"><i class="fa-solid fa-bullhorn"></i> Promos y anuncios</div><button class="btn btn--sm btn--ghost" data-action="sub" data-sub="anuncios">Administrar</button></div><div class="card__body">${state.announcements.filter(a => a.activo !== false).slice(0, 3).map(a => '<div class="mini-row"><b>' + escapeHtml(a.titulo || 'Anuncio') + '</b><span>Activo</span></div>').join('') || emptyMini('fa-bullhorn', 'Sin anuncios activos', 'Creá una promo para tus clientes.')}</div></div></div>`;
+}
+
+
+﻿
+async function toggleDiscount(id) {
+  const c = state.cajeras.find(x => String(x.id) === String(id));
+  if (!c) return;
+  const next = !c.puedeDescuento;
+  try {
+    const res = await ZumaTenant.rpc('zuma_admin_set_staff_discount', {
+      p_token: DB_TOKEN, p_id: String(id), p_value: next,
+    });
+    if (!res || !res.ok) throw new Error((res && res.error) || 'No se pudo cambiar el permiso.');
+    c.puedeDescuento = next;
+    renderAll();
+    showToast(next ? 'Permiso de descuento activado' : 'Permiso de descuento quitado', 'success');
+  } catch (e) {
+    showToast('No se pudo cambiar: ' + e.message, 'error');
+  }
+}
+
+/* ================================================================
+   ANUNCIOS / PROMOS PARA CLIENTES
+   ================================================================ */
+const ANN_TEMPLATES = [
+  { id: 'sale',   label: 'Oferta',    icon: 'fa-tag',          bg: 'linear-gradient(135deg,#FF6B35,#F43F5E)', color: '#F43F5E', sample: 'Hoy 20% en lácteos' },
+  { id: 'fresh',  label: 'Fresco',    icon: 'fa-leaf',         bg: 'linear-gradient(135deg,#059669,#10B981)', color: '#059669', sample: 'Frutas y verduras del día' },
+  { id: 'new',    label: 'Novedad',   icon: 'fa-sparkles',     bg: 'linear-gradient(135deg,#2563EB,#7C3AED)', color: '#2563EB', sample: 'Llegó algo nuevo' },
+  { id: 'gift',   label: 'Regalo',    icon: 'fa-gift',         bg: 'linear-gradient(135deg,#DB2777,#F59E0B)', color: '#DB2777', sample: 'Sumá puntos y ganá' },
+  { id: 'simple', label: 'Aviso',     icon: 'fa-bullhorn',     bg: 'linear-gradient(135deg,#F8FAFC,#E2E8F0)', color: '#64748B', sample: 'Aviso para clientes' },
+];
+function annTemplate(id) { return ANN_TEMPLATES.find(t => t.id === id) || ANN_TEMPLATES[0]; }
+function annActive(a) {
+  if (!a || a.activo === false) return false;
+  const now = new Date();
+  if (a.desde) { const d = new Date(a.desde + 'T00:00:00'); if (now < d) return false; }
+  if (a.hasta) { const h = new Date(a.hasta + 'T23:59:59'); if (now > h) return false; }
+  const dias = Array.isArray(a.dias) ? a.dias.map(String) : [];
+  if (dias.length && dias.indexOf(String(now.getDay())) < 0) return false;
+  return true;
+}
+function annPreviewHtml(a) {
+  const t = annTemplate(a.plantilla);
+  const pos = a.posicion === 'top' ? 'is-top' : a.posicion === 'bottom' ? 'is-bottom' : 'is-center';
+  return '<div class="ann-card ann-card--' + t.id + ' ' + pos + '" style="--ann-bg:linear-gradient(135deg,' + (a.color || t.color) + ',rgba(15,23,42,.92));--ann-color:' + (a.colorTexto || '#FFFFFF') + ';--ann-font:' + (a.fuente || 'Inter') + ';">' +
+    '<div class="ann-card__art"><i class="fa-solid ' + t.icon + '"></i></div>' +
+    '<div class="ann-card__copy"><b>' + escapeHtml(a.titulo || t.sample) + '</b><span>' + escapeHtml(a.texto || '') + '</span></div>' +
+    '<button class="ann-card__close" type="button"><i class="fa-solid fa-xmark"></i></button>' +
+  '</div>';
+}
+function renderAnnouncements() {
+  const list = state.announcements || [];
+  const active = list.filter(annActive).length;
+  const cards = list.slice().sort((a, b) => String(b.creado || '').localeCompare(String(a.creado || ''))).map(a => {
+    const t = annTemplate(a.plantilla);
+    const est = annActive(a);
+    return '<div class="ann-list-card">' +
+      '<div class="ann-list-card__thumb" style="background:' + t.bg + ';color:' + (a.colorTexto || t.color) + ';font-family:' + escapeHtml(a.fuente || 'Inter') + ';"><i class="fa-solid ' + t.icon + '"></i></div>' +
+      '<div class="ann-list-card__txt"><b>' + escapeHtml(a.titulo || 'Anuncio') + '</b><span>' + escapeHtml(a.texto || '') + '</span>' +
+        '<small>' + (est ? '<i class="fa-solid fa-circle-check"></i> Activo ahora' : '<i class="fa-regular fa-clock"></i> ' + (a.activo === false ? 'Pausado' : 'Fuera de horario')) + ' · ' + (a.duracion || 7) + 's</small></div>' +
+      '<div class="ann-list-card__actions"><button class="btn btn--sm btn--ghost" data-action="editAnnouncement" data-id="' + escapeHtml(a.id) + '"><i class="fa-solid fa-pen"></i></button>' +
+        '<button class="btn btn--sm btn--ghost" data-action="toggleAnnouncement" data-id="' + escapeHtml(a.id) + '"><i class="fa-solid ' + (a.activo === false ? 'fa-circle-play' : 'fa-circle-pause') + '"></i></button>' +
+        '<button class="btn btn--sm btn--ghost" data-action="deleteAnnouncement" data-id="' + escapeHtml(a.id) + '" style="color:#DC2626;"><i class="fa-solid fa-trash-can"></i></button></div>' +
+    '</div>';
+  }).join('');
+  return '<div class="dash-head"><div class="dash-head__info"><div class="dash-head__title"><i class="fa-solid fa-bullhorn"></i> Anuncios para clientes</div><div class="dash-head__sub">' + active + ' activos · aparecen como ventana emergente en la app Zuma</div></div><div class="dash-head__actions"><button class="btn btn--primary" onclick="Admin.openAnnouncementForm()"><i class="fa-solid fa-plus"></i> Nuevo anuncio</button></div></div>' +
+    '<div class="ann-help"><i class="fa-solid fa-lightbulb"></i><span>Ideal para promos del día, descuentos o avisos. Se muestra unos segundos, no queda fija y no se repite a cada rato.</span></div>' +
+    '<div class="ann-samples"><span>Empezá con una plantilla:</span><button class="ann-sample" data-action="sampleAnnouncement" data-sample="lacteos">Hoy 20% en lácteos</button><button class="ann-sample" data-action="sampleAnnouncement" data-sample="frutas">Frutas del día</button><button class="ann-sample" data-action="sampleAnnouncement" data-sample="nuevo">Llegó algo nuevo</button></div>' +
+    '<div class="ann-list">' + (cards || emptyMini('fa-bullhorn', 'Todavía no hay anuncios', 'Creá el primero para tus clientes ZUMA.')) + '</div>';
+}
+function fillAnnTemplates(sel) {
+  const box = document.getElementById('annTemplates');
+  if (!box) return;
+  box.innerHTML = ANN_TEMPLATES.map(t => '<button type="button" class="ann-tpl ann-tpl--' + t.id + (t.id === sel ? ' is-on' : '') + '" data-tpl="' + t.id + '"><i class="fa-solid ' + t.icon + '"></i><span>' + t.label + '</span></button>').join('');
+  box.querySelectorAll('[data-tpl]').forEach(b => b.addEventListener('click', () => {
+    box.querySelectorAll('.ann-tpl').forEach(x => x.classList.remove('is-on'));
+    b.classList.add('is-on');
+    const chosen = annTemplate(b.getAttribute('data-tpl'));
+    const colorInput = document.getElementById('annColor');
+    if (colorInput && chosen && chosen.color) colorInput.value = chosen.color;
+    updateAnnouncementPreview();
+  }));
+}
+function annFormValue() {
+  const tplEl = document.querySelector('#annTemplates .ann-tpl.is-on');
+  return {
+    plantilla: tplEl ? tplEl.getAttribute('data-tpl') : 'sale',
+    titulo: (document.getElementById('annTitulo') || {}).value || '',
+    texto: (document.getElementById('annTexto') || {}).value || '',
+    color: (document.getElementById('annColor') || {}).value || '#2563EB',
+    colorTexto: (document.getElementById('annColorTexto') || {}).value || '#FFFFFF',
+    fuente: (document.getElementById('annFuente') || {}).value || 'Inter',
+    posicion: (document.getElementById('annPosicion') || {}).value || 'center',
+    duracion: Math.max(4, Math.min(15, num((document.getElementById('annDuracion') || {}).value) || 7)),
+    desde: (document.getElementById('annDesde') || {}).value || '',
+    hasta: (document.getElementById('annHasta') || {}).value || '',
+    activo: (document.getElementById('annActivo') || {}).value !== '0',
+    dias: Array.from(document.querySelectorAll('.ann-days input:checked')).map(i => i.value),
+  };
+}
+function updateAnnouncementPreview() {
+  const box = document.getElementById('annPreview');
+  if (!box) return;
+  const a = annFormValue();
+  box.innerHTML = annPreviewHtml(a);
+}
+function openAnnouncementForm(id, prefill) {
+  const a = id ? state.announcements.find(x => String(x.id) === String(id)) : null;
+  document.getElementById('annId').value = a ? a.id : '';
+  document.getElementById('annTitulo').value = a ? (a.titulo || '') : (prefill && prefill.titulo || '');
+  document.getElementById('annTexto').value = a ? (a.texto || '') : (prefill && prefill.texto || '');
+  const tplColor = annTemplate(a ? a.plantilla : ((prefill && prefill.plantilla) || 'sale')).color; document.getElementById('annColor').value = a ? (a.color || tplColor) : tplColor;
+  document.getElementById('annColorTexto').value = a ? (a.colorTexto || '#FFFFFF') : '#FFFFFF';
+  document.getElementById('annFuente').value = a ? (a.fuente || 'Inter') : 'Inter';
+  document.getElementById('annPosicion').value = a ? (a.posicion || 'center') : 'center';
+  document.getElementById('annDuracion').value = a ? (a.duracion || 7) : 7;
+  document.getElementById('annDesde').value = a ? (a.desde || '') : todayISO();
+  document.getElementById('annHasta').value = a ? (a.hasta || '') : '';
+  document.getElementById('annActivo').value = a && a.activo === false ? '0' : '1';
+  const dias = a && Array.isArray(a.dias) && a.dias.length ? a.dias.map(String) : ['0','1','2','3','4','5','6'];
+  document.querySelectorAll('.ann-days input').forEach(i => { i.checked = dias.indexOf(i.value) > -1; });
+  fillAnnTemplates(a ? a.plantilla : ((prefill && prefill.plantilla) || 'sale'));
+  openModal('announcementModal');
+  ['annTitulo','annTexto','annColor','annColorTexto','annFuente','annPosicion','annDuracion','annDesde','annHasta','annActivo'].forEach(id2 => {
+    const el = document.getElementById(id2);
+    if (el) { el.oninput = updateAnnouncementPreview; el.onchange = updateAnnouncementPreview; }
+  });
+  document.querySelectorAll('.ann-days input').forEach(i => i.onchange = updateAnnouncementPreview);
+  updateAnnouncementPreview();
+}
+async function saveAnnouncement(ev) {
+  ev.preventDefault();
+  const data = annFormValue();
+  if (!data.titulo.trim()) { showToast('Poné un título para el anuncio', 'error'); return; }
+  const btn = ev.target.querySelector('button[type=submit]');
+  if (btn) btn.disabled = true;
+  const existing = document.getElementById('annId').value;
+  const current = existing ? state.announcements.find(a => String(a.id) === String(existing)) : null;
+  const item = Object.assign({}, current || {}, data, {
+    id: existing || 'ann_' + Date.now(),
+    creado: current && current.creado || new Date().toISOString(),
+  });
+  const list = state.announcements.filter(a => String(a.id) !== String(item.id)).concat([item]);
+  try {
+    await ghWriteWithRetry(CONFIG.files.anuncios, () => list, 'Anuncios para clientes');
+    state.announcements = list;
+    closeModal('announcementModal');
+    showToast('Anuncio guardado', 'success');
+    renderAll();
+  } catch (e) {
+    showToast('No se pudo guardar el anuncio: ' + e.message, 'error');
+    if (btn) btn.disabled = false;
+  }
+}
+async function toggleAnnouncement(id) {
+  const a = state.announcements.find(x => String(x.id) === String(id));
+  if (!a) return;
+  a.activo = a.activo === false;
+  try { await ghWriteWithRetry(CONFIG.files.anuncios, () => state.announcements, 'Cambiar anuncio'); renderAll(); showToast(a.activo ? 'Anuncio activado' : 'Anuncio pausado', 'success'); }
+  catch (e) { showToast('No se pudo cambiar: ' + e.message, 'error'); }
+}
+async function deleteAnnouncement(id) {
+  if (!confirm('¿Eliminar este anuncio?')) return;
+  const list = state.announcements.filter(a => String(a.id) !== String(id));
+  try { await ghWriteWithRetry(CONFIG.files.anuncios, () => list, 'Eliminar anuncio'); state.announcements = list; renderAll(); showToast('Anuncio eliminado', 'success'); }
+  catch (e) { showToast('No se pudo eliminar: ' + e.message, 'error'); }
+}
+function openAnnouncements() { setSection('customers'); state.sub.customers = 'anuncios'; renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+function openAnnouncementSample(sample) {
+  const presets = {
+    lacteos: { titulo: 'Hoy 20% en lácteos', texto: 'Solo para clientes ZUMA. Válido hasta agotar stock.', plantilla: 'sale', posicion: 'center' },
+    frutas: { titulo: 'Frutas y verduras del día', texto: 'Recién llegadas. Pasá por el súper.', plantilla: 'fresh', posicion: 'center' },
+    nuevo: { titulo: 'Llegó algo nuevo', texto: 'Descubrilo hoy en el súper.', plantilla: 'new', posicion: 'center' },
+  };
+  openAnnouncementForm(null, presets[sample] || presets.lacteos);
+}
+
 
 function renderDashboard() {
   const mk = state.dashMonth || curMonthKey();
@@ -5762,8 +6547,10 @@ function openProductForm(productId = null, opts = {}) {
     document.getElementById('productName').value = p.name;
     document.getElementById('productPrice').value = p.price;
     const stockInput = document.getElementById('productStock');
+    const stockMinInput = document.getElementById('productStockMin');
     const stockHint = document.getElementById('productStockHint');
     if (stockInput) stockInput.value = (p.stock === null || p.stock === undefined) ? '' : p.stock;
+    if (stockMinInput) stockMinInput.value = p.stockMin || 5;
     if (stockHint) {
       const st = stockDe(p);
       if (st) {
@@ -5800,8 +6587,10 @@ function openProductForm(productId = null, opts = {}) {
     idInput.removeAttribute('disabled');
     idInput.value = (opts.prefillId || '').toUpperCase();
     const stockInput = document.getElementById('productStock');
+    const stockMinInput = document.getElementById('productStockMin');
     const stockHint = document.getElementById('productStockHint');
     if (stockInput) stockInput.value = '';
+    if (stockMinInput) stockMinInput.value = 5;
     if (stockHint) stockHint.innerHTML = 'Se descuenta solo con cada venta. Si no lo cargás, las ventas se registran igual.';
     cargarOfertaEnForm(null);
     addTierRow();
@@ -5912,6 +6701,11 @@ async function saveProductForm(e) {
     if (prev.stockMin) product.stockMin = prev.stockMin;
   }
   if (prev && prev.stockMin) product.stockMin = prev.stockMin;
+  const stockMinInput = document.getElementById('productStockMin');
+  if (stockMinInput) {
+    const sm = Math.max(1, Math.round(num(stockMinInput.value) || 5));
+    product.stockMin = sm;
+  }
 
   /* Historial: sólo si todavía existe el campo de stock. */
   const hist = (prev && Array.isArray(prev.stockHist)) ? prev.stockHist.slice() : [];
@@ -7671,8 +8465,12 @@ function topModal() {
    ================================================================ */
 const Admin = {
   goTo(section) {
-    if (state.section === section) return;
-    state.section = section;
+    setSection(section);
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  },
+  goSub(sub) {
+    state.sub[state.section] = sub;
     renderAll();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   },
@@ -7733,6 +8531,13 @@ const Admin = {
   openCajeraForm,
   openCajeraDetail,
   confirmDeleteCajera,
+  openAnnouncementForm,
+  saveAnnouncement,
+  toggleAnnouncement,
+  deleteAnnouncement,
+  openAnnouncements,
+  openAnnouncementSample,
+  toggleDiscount,
   openSaleDetail,
   openMonthDetail,
   closeMonth,
@@ -7761,6 +8566,9 @@ async function handleAction(el, e) {
   switch (action) {
     case 'go':
       Admin.goTo(id);
+      break;
+    case 'sub':
+      Admin.goSub(el.getAttribute('data-sub'));
       break;
     case 'sort':
       Admin.setSort(el.getAttribute('data-table'), el.getAttribute('data-key'));
@@ -7797,6 +8605,21 @@ async function handleAction(el, e) {
       break;
     case 'deleteCajera':
       confirmDeleteCajera(id);
+      break;
+    case 'editAnnouncement':
+      openAnnouncementForm(id);
+      break;
+    case 'toggleAnnouncement':
+      toggleAnnouncement(id);
+      break;
+    case 'deleteAnnouncement':
+      deleteAnnouncement(id);
+      break;
+    case 'sampleAnnouncement':
+      openAnnouncementSample(el.getAttribute('data-sample'));
+      break;
+    case 'toggleDiscount':
+      toggleDiscount(id);
       break;
     case 'editCajera':
       openCajeraForm(id);
@@ -8084,13 +8907,13 @@ async function init() {
 
 /* Nombres de link directo (en español y en inglés) → sección del panel */
 const SECCION_POR_HASH = {
-  inicio: 'dashboard', dashboard: 'dashboard',
-  usuarios: 'users', users: 'users',
-  productos: 'products', products: 'products',
-  cajeras: 'cajeras',
+  inicio: 'home', principal: 'home', dashboard: 'home',
   ventas: 'sales', sales: 'sales',
-  caja: 'caja',
-  historial: 'history', history: 'history',
+  stock: 'stock', productos: 'stock', products: 'stock',
+  empleados: 'employees', cajeras: 'employees', caja: 'employees',
+  clientes: 'customers', usuarios: 'customers', users: 'customers',
+  historial: 'sales', history: 'sales',
+  configuracion: 'settings', settings: 'settings',
 };
 
 document.addEventListener('DOMContentLoaded', init);
