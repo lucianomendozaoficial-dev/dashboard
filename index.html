@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -2302,7 +2302,23 @@ img, svg, video, canvas { max-width: 100%; }
 .retention-switch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--border-light);border-bottom:1px solid var(--border-light);margin-bottom:12px;}
 .retention-switch b{display:block;font-size:12px;font-weight:900;}
 .retention-switch small{display:block;font-size:9.5px;color:var(--text-tertiary);margin-top:2px;}
-.retention-fields{padding-top:2px;}</style>
+.retention-fields{padding-top:2px;}
+/* Espacio de trabajo: producto/escáner como páginas internas */
+body.workspace-lock{overflow:hidden!important;}
+.dash-workspace{position:fixed;inset:0;z-index:1200;background:#F5F5F7;display:flex;flex-direction:column;overflow:hidden;}
+.dash-workspace[hidden]{display:none!important;}
+.dash-workspace__top{display:flex;align-items:center;gap:12px;padding:14px 18px;padding-top:calc(14px + var(--safe-top,0px));background:rgba(255,255,255,.96);backdrop-filter:blur(18px);border-bottom:1px solid var(--border-light);flex:none;position:relative;z-index:3;}
+.dash-workspace__back{border:0;background:var(--border-light);color:var(--text);border-radius:999px;padding:8px 12px;font-family:inherit;font-size:11px;font-weight:900;display:flex;align-items:center;gap:6px;cursor:pointer;}
+.dash-workspace__back:active{transform:scale(.95);}
+.dash-workspace__title{font-size:14px;font-weight:900;letter-spacing:-.3px;}
+.dash-workspace__brand{margin-left:auto;font-size:8px;letter-spacing:1px;font-weight:900;color:var(--text-tertiary);}
+.dash-workspace__body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 18px calc(34px + var(--safe-bottom,0px));}
+.dash-workspace .modal{position:static;inset:auto;display:none;visibility:visible;opacity:1;background:none;padding:0;width:100%;height:auto;overflow:visible;pointer-events:auto;z-index:auto;}
+.dash-workspace .modal.is-workspace-current{display:block;}
+.dash-workspace .modal__card{max-width:760px;margin:0 auto;max-height:none;box-shadow:0 12px 32px rgba(15,23,42,.10);border:1px solid var(--border-light);padding:22px;}
+.dash-workspace .scanner-modal .modal__card{max-width:560px;}
+.dash-workspace .modal__close{display:none;}
+@media(max-width:600px){.dash-workspace__body{padding:12px 12px calc(26px + var(--safe-bottom,0px));}.dash-workspace .modal__card{padding:17px 14px;border-radius:16px;}.dash-workspace__top{padding-left:12px;padding-right:12px;}}.dash-workspace .modal__card{opacity:1!important;transform:none!important;animation:none!important;visibility:visible!important;}\n</style>
 
 <div class="dash-gate" id="dashGate" hidden>
   <div class="dash-gate__card">
@@ -2928,6 +2944,16 @@ img, svg, video, canvas { max-width: 100%; }
       <button type="button" onclick="Scanner.skip()">Omitir escaneo</button>
     </div>
   </div>
+</div>
+
+<!-- ESPACIO DE TRABAJO · productos y escáner como páginas -->
+<div class="dash-workspace" id="dashWorkspace" hidden>
+  <div class="dash-workspace__top">
+    <button class="dash-workspace__back" type="button" onclick="Workspace.back()"><i class="fa-solid fa-arrow-left"></i> Volver</button>
+    <span class="dash-workspace__title" id="dashWorkspaceTitle">Producto</span>
+    <span class="dash-workspace__brand">ZUMA SUITE</span>
+  </div>
+  <div class="dash-workspace__body" id="dashWorkspaceBody"></div>
 </div>
 
 <!-- TOASTS -->
@@ -4431,10 +4457,9 @@ const Scanner = (() => {
     const manualInput = document.getElementById('scannerManualInput');
     if (manualInput) manualInput.value = '';
 
-    document.getElementById('scannerModal').classList.add('active');
-    document.body.classList.add('no-scroll');
+    Workspace.open('scannerModal');
 
-    // Arranca la cámara con un pequeño delay para que el modal termine de renderizar
+    // Arranca la cámara cuando la página ya está visible
     setTimeout(() => { if (isOpen) start(); }, 250);
   }
 
@@ -4527,13 +4552,7 @@ const Scanner = (() => {
   function close() {
     isOpen = false;
     return stop().then(() => {
-      const modal = document.getElementById('scannerModal');
-      if (modal) modal.classList.remove('active');
-      setTimeout(() => {
-        if (!document.querySelector('.modal.active')) {
-          document.body.classList.remove('no-scroll');
-        }
-      }, 250);
+      Workspace.close('scannerModal');
       onDetected = null;
       onSkip = null;
     });
@@ -4547,7 +4566,7 @@ const Scanner = (() => {
     el.className = 'scanner-status' + (type ? ' ' + type : '');
   }
 
-  return { open, close, start, confirmManual, skip };
+  return { open, close, start, stopOnly: stop, confirmManual, skip };
 })();
 window.addEventListener('zuma-camera-ready', function () {
   if (document.getElementById('scannerModal')?.classList.contains('active')) Scanner.start();
@@ -4570,6 +4589,8 @@ function initDashboardHistory() {
   } catch (e) {}
   window.addEventListener('popstate', function (e) {
     if (historyMuted) return;
+    if (Workspace.consumePop()) return;
+    if (Workspace.getStack().length) { Workspace.closeTop(); return; }
     const modal = topModal();
     if (modal) { closeModal(modal.id); return; }
     const st = e.state;
@@ -8641,7 +8662,78 @@ function signatureBlock() {
 const modalStack = [];
 let modalZ = 1000;
 
+﻿/* ================================================================
+   ESPACIO DE TRABAJO · páginas internas (producto / escáner)
+   ================================================================ */
+const Workspace = (() => {
+  let stack = [];
+  let ignoreNextPop = false;
+  function el(id) { return document.getElementById(id); }
+  function root() { return el('dashWorkspace'); }
+  function body() { return el('dashWorkspaceBody'); }
+  function render() {
+    const r = root();
+    if (!r) return;
+    if (!stack.length) { r.hidden = true; r.classList.remove('is-open'); document.body.classList.remove('workspace-lock'); return; }
+    r.hidden = false;
+    r.classList.add('is-open');
+    document.body.classList.add('workspace-lock');
+    const top = stack[stack.length - 1];
+    const title = el('dashWorkspaceTitle');
+    if (title) title.textContent = top === 'scannerModal' ? 'Escanear código' : 'Producto';
+    stack.forEach((id, i) => {
+      const m = el(id);
+      if (m) m.classList.toggle('is-workspace-current', i === stack.length - 1);
+    });
+  }
+  function open(id) {
+    const m = el(id);
+    if (!m) return;
+    if (stack.indexOf(id) === -1) {
+      stack.push(id);
+      const b = body();
+      if (b) b.appendChild(m);
+      m.classList.add('is-workspace');
+      m.classList.remove('active');
+      try { history.pushState({ dashWorkspace: id }, ''); } catch (e) {}
+    }
+    render();
+  }
+  function close(id, fromHistory) {
+    const i = stack.indexOf(id);
+    if (i === -1) return;
+    if (id === 'scannerModal') { try { Scanner.stopOnly(); } catch (e) {} }
+    stack.splice(i, 1);
+    const m = el(id);
+    if (m) {
+      m.classList.remove('is-workspace-current', 'is-workspace');
+      document.body.appendChild(m);
+    }
+    render();
+    if (!fromHistory && history.state && history.state.dashWorkspace === id) {
+      ignoreNextPop = true;
+      try { history.back(); } catch (e) { ignoreNextPop = false; }
+    }
+  }
+  function consumePop() {
+    if (!ignoreNextPop) return false;
+    ignoreNextPop = false;
+    return true;
+  }
+  function back() {
+    if (!stack.length) return;
+    try { history.back(); } catch (e) { close(stack[stack.length - 1]); }
+  }
+  function closeTop() { if (stack.length) close(stack[stack.length - 1], true); }
+  function has(id) { return stack.indexOf(id) > -1; }
+  function reset() {
+    while (stack.length) close(stack[stack.length - 1], true);
+  }
+  return { open, close, back, closeTop, has, reset, consumePop, getStack: () => stack.slice() };
+})();
+
 function openModal(id) {
+  if (id === 'productFormModal' || id === 'scannerModal') { Workspace.open(id); return; }
   const m = document.getElementById(id);
   if (!m) return;
   const i = modalStack.indexOf(id);
@@ -8659,6 +8751,7 @@ function openModal(id) {
 }
 
 function closeModal(id) {
+  if (Workspace.has(id)) { Workspace.close(id); return; }
   const m = document.getElementById(id);
   if (!m) return;
   const i = modalStack.indexOf(id);
