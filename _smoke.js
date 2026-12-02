@@ -167,7 +167,7 @@ check('merge snapshots agrega clientes nuevos', snapM.some(s => s.dni === '222')
 
 // Firma / marca de agua y datos de contacto
 const sig = X.signatureBlock();
-check('la firma muestra la marca y el autor', sig.includes('Mendoza Pay') && sig.includes('Luciano Mendoza'), sig.slice(0, 120));
+check('la firma muestra la marca y el autor', sig.includes('Zuma Suite') && sig.includes('Luciano Mendoza'), sig.slice(0, 120));
 check('la firma tiene boton de contacto', sig.includes('data-action="contact"'));
 check('CONTACT tiene whatsapp e instagram', !!X.CONTACT.whatsapp && !!X.CONTACT.instagram, JSON.stringify(X.CONTACT));
 
@@ -294,7 +294,7 @@ check('el resumen separa sin cargar / sin stock / pocos',
 /* ================= FIRMA CON INSTAGRAM ================= */
 const sig2 = X.signatureBlock();
 check('la firma muestra el nombre', sig2.includes('Luciano Mendoza'), sig2.slice(0, 140));
-check('la firma muestra el proyecto', sig2.includes('Mendoza Pay'));
+check('la firma muestra el proyecto', sig2.includes('Zuma Suite'));
 check('la firma tiene el Instagram clickeable',
   sig2.includes('instagram.com/lucianomdz.ok') && sig2.includes('lucianomdz.ok') && sig2.includes('fa-instagram'),
   sig2.slice(0, 240));
@@ -396,10 +396,8 @@ check('la oferta se cierra sola cuando se agota', html.indexOf('function cerrarO
 check('la oferta se cierra sola cuando vence', html.indexOf("'venció'") > -1);
 
 /* ---------- Historial de stock ---------- */
-check('se registra cuánto había cargado antes', html.indexOf('stockHist') > -1 && html.indexOf('anterior:') > -1);
-check('el historial guarda la fecha y quién cargó', html.indexOf('por: \'Jefe\'') > -1 && html.indexOf('hist.push({') > -1);
-
-check('el formulario muestra las últimas cargas', html.indexOf('Últimas cargas') > -1 && html.indexOf('histStock') > -1);
+check('el stock se configura dentro de la oferta', html.indexOf('productOfertaStock') > -1 && html.indexOf('productOfertaAlertaOn') > -1);
+check('la oferta define stock y alerta', html.indexOf('stockMin: minOf') > -1 && html.indexOf('alertaActiva: alertaOn') > -1);
 const bad = checks.filter(c => !c.ok);
 checks.forEach(c => console.log((c.ok ? 'OK   ' : 'FALLA') + '  ' + c.name + (c.ok ? '' : '   -> ' + c.extra)));
 console.log('\n' + (checks.length - bad.length) + '/' + checks.length + ' comprobaciones OK');

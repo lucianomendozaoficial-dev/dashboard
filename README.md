@@ -1,4 +1,4 @@
-# Dashboard · Mendoza Pay
+# Dashboard · Zuma Suite
 
 Panel del **dueño del súper**. Entra con usuario y contraseña; los datos viven en el **Supabase de
 ese súper**, no en GitHub. Desde acá se gestionan ventas, clientes, productos, ofertas,

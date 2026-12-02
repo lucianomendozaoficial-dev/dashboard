@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#2563EB">
-<meta name="description" content="Dashboard · Panel de administración de Mendoza Pay">
+<meta name="description" content="Dashboard · Panel de administración de Zuma Suite">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Dashboard">
 <meta name="application-name" content="Dashboard">
 <meta name="format-detection" content="telephone=no">
-<title>Dashboard · Mendoza Pay</title>
+<title>Dashboard · Zuma Suite</title>
 <link rel="manifest" href="manifest.json">
 <script src="pwa.js" defer data-app="Dashboard" data-camera="true"></script>
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -742,7 +742,7 @@ input, select, textarea { font-family:inherit; border:none; outline:none; backgr
 .data-table th.sort-active .sort-ico { color:var(--brand); }
 
 /* ================================================================
-   FIRMA / MARCA DE AGUA  ·  Mendoza Pay
+   FIRMA / MARCA DE AGUA  ·  Zuma Suite
    ================================================================ */
 .signature {
   display:flex; align-items:center; justify-content:space-between;
@@ -1973,7 +1973,7 @@ input, select, textarea { font-family:inherit; border:none; outline:none; backgr
     <p class="mp-repair__text" id="mpRepairText">Puede ser una copia vieja guardada en este dispositivo.</p>
     <button class="mp-repair__btn" type="button" id="mpRepairBtn">Reparar la app</button>
     <button class="mp-repair__btn mp-repair__btn--ghost" type="button" id="mpRepairRetry">Reintentar</button>
-    <p class="mp-repair__hint">Si sigue igual: desinstalá el ícono, abrí la dirección en el navegador y volvé a instalarla.</p>
+    <p class="mp-repair__hint">Si sigue igual, abrí la dirección directamente en el navegador.</p>
   </div>
 </div>
 <style>
@@ -2223,7 +2223,86 @@ img, svg, video, canvas { max-width: 100%; }
 @media(max-width:520px){
   .home-head .dash-head__actions{display:grid;grid-template-columns:1fr 1fr;width:100%;}
   .home-head .dash-head__actions .btn{justify-content:center;padding-left:8px;padding-right:8px;}
-}</style>
+}
+/* KPI principal ilustrativo */
+.kpi-card--hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0F766E 0%,#0D9488 48%,#2563EB 100%);border:0;color:#fff;box-shadow:0 12px 26px rgba(13,148,136,.28);display:flex;align-items:center;gap:8px;}
+.kpi-card--hero .kpi-card__top{color:rgba(255,255,255,.78);font-size:8.5px;margin:0 0 4px;}
+.kpi-card--hero .kpi-card__top i{color:#FDE68A;}
+.kpi-card--hero b{font-size:23px;color:#fff;letter-spacing:-.9px;}
+.kpi-card--hero small{color:rgba(255,255,255,.72);font-size:9px;}
+.hero-kpi__body{position:relative;z-index:2;min-width:0;}
+.hero-kpi__art{position:absolute;right:6px;bottom:-9px;width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.10);display:grid;place-items:center;font-size:27px;color:#FDE68A;z-index:1;}
+.hero-kpi__art span{position:absolute;width:14px;height:14px;border-radius:4px;background:rgba(255,255,255,.18);top:8px;left:3px;transform:rotate(18deg);}
+.hero-kpi__art b{position:absolute;width:7px;height:7px;border-radius:50%;background:#FDE68A;top:2px;right:9px;opacity:.8;}
+@media(max-width:700px){.kpi-card--hero{grid-column:1/-1;min-height:100px;}.kpi-card--hero b{font-size:28px;}.hero-kpi__art{width:86px;height:86px;font-size:32px;right:12px;}}
+/* Configuración · súper y zona delicada */
+.settings-super__grid{display:flex;align-items:center;gap:16px;}
+.settings-super__art{width:76px;height:76px;border-radius:22px;background:linear-gradient(135deg,#DBEAFE,#EFF6FF);display:grid;place-items:center;font-size:30px;color:var(--brand);position:relative;flex:none;border:1px solid #BFDBFE;}
+.settings-super__art span{position:absolute;width:12px;height:12px;border-radius:50%;background:#FBBF24;right:7px;top:7px;border:2px solid #fff;}
+.settings-super__grid .info-list{flex:1;min-width:0;}
+.pass-visible{display:flex;align-items:center;gap:7px;justify-content:flex-end;}
+.pass-eye{border:0;background:#EFF6FF;color:var(--brand);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:10px;cursor:pointer;}
+.danger-card{display:flex;align-items:center;gap:16px;border:1px solid #FECACA;background:linear-gradient(135deg,#FFF5F5,#FFFFFF);overflow:hidden;}
+.danger-card__art{width:92px;height:92px;border-radius:24px;background:linear-gradient(135deg,#FEE2E2,#FECACA);display:grid;place-items:center;font-size:32px;color:#B91C1C;position:relative;flex:none;transform:rotate(-3deg);}
+.danger-card__art span{position:absolute;width:22px;height:22px;border-radius:50%;background:rgba(220,38,38,.12);left:8px;bottom:8px;}
+.danger-card__body{position:relative;z-index:1;}
+.danger-card__kicker{font-size:8px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#B91C1C;}
+.danger-card h3{font-size:17px;font-weight:900;letter-spacing:-.4px;margin:2px 0 4px;}
+.danger-card p{font-size:11px;line-height:1.5;color:var(--text-secondary);font-weight:600;margin:0 0 11px;max-width:680px;}
+.reset-warning{text-align:center;}
+.reset-illustration{width:86px;height:86px;margin:2px auto 12px;border-radius:26px;background:linear-gradient(135deg,#FEE2E2,#FFF1F2);display:grid;place-items:center;font-size:32px;color:#DC2626;position:relative;}
+.reset-illustration__circle{position:absolute;width:54px;height:54px;border-radius:50%;background:rgba(220,38,38,.10);}
+.reset-illustration b{position:absolute;right:5px;top:4px;width:22px;height:22px;border-radius:50%;background:#DC2626;color:#fff;font-size:12px;display:grid;place-items:center;border:2px solid #fff;}
+.reset-warning__list{display:flex;flex-direction:column;gap:6px;text-align:left;margin:0 0 16px;font-size:10.5px;font-weight:700;color:var(--text-secondary);}
+.reset-warning__list i{color:#059669;width:14px;margin-right:4px;}
+.reset-warning__list span:last-child i{color:#D97706;}
+/* Stock · ofertas */
+.product-cell{display:flex;align-items:center;gap:9px;min-width:0;}
+.product-cell__art{width:34px;height:34px;border-radius:10px;background:#EFF6FF;color:var(--brand);display:grid;place-items:center;font-size:13px;flex:none;}
+.product-cell__art.is-offer{background:linear-gradient(135deg,#FEF3C7,#FDE68A);color:#B45309;box-shadow:0 3px 8px rgba(245,158,11,.18);}
+.product-cell b{display:block;font-size:11px;font-weight:900;}
+.product-cell small{display:block;font-size:8.5px;color:var(--text-tertiary);margin-top:1px;}
+.stock-row--offer{background:linear-gradient(90deg,#FFFBEB,rgba(255,255,255,0) 80%);}
+.cashier-cell{display:flex;align-items:center;gap:8px;min-width:0;}
+.cashier-avatar{width:30px;height:30px;border-radius:50%;background:#DBEAFE;color:#1D4ED8;display:grid;place-items:center;font-size:10px;font-weight:900;flex:none;}
+.cashier-cell b{display:block;font-size:11px;font-weight:900;}
+.cashier-cell small{display:block;font-size:8.5px;color:var(--text-tertiary);}
+.table-actions{display:flex;gap:3px;justify-content:flex-end;}
+.table-actions .row-action{width:27px;height:27px;font-size:9px;}
+.row-action--ok{background:#ECFDF5;color:#059669;}
+.subnav__gear{margin-left:auto;border:1px solid var(--border-light);background:#fff;color:var(--text-secondary);width:31px;height:31px;border-radius:50%;display:grid;place-items:center;font-size:11px;flex:none;cursor:pointer;position:sticky;right:0;box-shadow:-8px 0 12px #fff;}
+.subnav__gear:hover{border-color:var(--brand);color:var(--brand);}
+@media(max-width:600px){
+  .settings-super__grid{align-items:flex-start;}
+  .settings-super__art{width:56px;height:56px;border-radius:16px;font-size:23px;}
+  .danger-card{align-items:flex-start;padding:16px;}
+  .danger-card__art{width:62px;height:62px;border-radius:18px;font-size:23px;}
+  .danger-card h3{font-size:15px;}
+}
+/* Dashboard en TV / pantallas grandes */
+@media (min-width:1500px){
+  .admin-content{max-width:1560px;margin-left:auto;margin-right:auto;padding-left:28px;padding-right:28px;}
+  .kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;}
+  .home-grid{grid-template-columns:minmax(0,1.6fr) minmax(360px,1fr);gap:20px;}
+  .simple-bars{--bars-h:160px;}
+}
+@media (min-width:1900px){
+  .admin-content{max-width:1760px;}
+  .kpi-card{padding:18px;}
+  .kpi-card--hero b{font-size:30px;}
+}
+@media (max-width:1100px) and (min-width:901px){
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .home-grid{grid-template-columns:1fr;}
+}
+@media (min-width:1101px){.kpi-grid{grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));}}
+@media (max-width:1100px) and (min-width:701px){.kpi-card--hero{grid-column:1/-1;}}
+.retention-note{display:flex;gap:8px;align-items:flex-start;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:12px;padding:10px 11px;margin-bottom:13px;font-size:10.5px;line-height:1.45;font-weight:600;color:#1E3A8A;}
+.retention-note i{color:var(--brand);margin-top:2px;}
+.retention-switch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--border-light);border-bottom:1px solid var(--border-light);margin-bottom:12px;}
+.retention-switch b{display:block;font-size:12px;font-weight:900;}
+.retention-switch small{display:block;font-size:9.5px;color:var(--text-tertiary);margin-top:2px;}
+.retention-fields{padding-top:2px;}</style>
 
 <div class="dash-gate" id="dashGate" hidden>
   <div class="dash-gate__card">
@@ -2243,7 +2322,7 @@ img, svg, video, canvas { max-width: 100%; }
       <button class="dash-gate__btn" type="submit" id="dashLoginBtn"><i class="fa-solid fa-right-to-bracket"></i> Entrar</button>
     </form>
     <a class="dash-gate__link" href="../central-zuma/index.html">← Volver a Central Zuma</a>
-    <div class="dash-gate__foot">Mendoza Pay · Zuma</div>
+    <div class="dash-gate__foot">Zuma Suite · Zuma</div>
   </div>
 </div>
 
@@ -2261,7 +2340,7 @@ img, svg, video, canvas { max-width: 100%; }
 <div class="watermark" aria-hidden="true">
   <div class="watermark__inner">
     Dashboard
-    <small>Mendoza Pay</small>
+    <small>Zuma Suite</small>
   </div>
 </div>
 
@@ -2276,12 +2355,12 @@ img, svg, video, canvas { max-width: 100%; }
       <div class="sidebar__brand-fb" style="display:none">D</div>
       <div class="sidebar__brand-text">
         <h1>Dashboard</h1>
-        <span>Mendoza Pay</span>
+        <span>Zuma Suite</span>
       </div>
     </div>
     <nav class="sidebar__nav" id="sidebarNav"></nav>
     <div class="sidebar__footer">
-      <div class="sidebar__sign" id="sidebarSuper">Mendoza Pay</div>
+      <div class="sidebar__sign" id="sidebarSuper">Zuma Suite</div>
       <div class="sidebar__author">Luciano Mendoza</div>
       <div style="margin-top:6px;">
         <span id="lastSync">Sin sincronizar</span>
@@ -2398,16 +2477,6 @@ img, svg, video, canvas { max-width: 100%; }
           <label>Precio unitario *</label>
           <input type="number" id="productPrice" required min="0" step="0.01" placeholder="2100">
         </div>
-        <div class="form-field">
-          <label>Stock actual</label>
-          <input type="number" id="productStock" min="0" step="1" placeholder="Ej: 24">
-          <div class="form-hint" id="productStockHint">Se descuenta solo con cada venta.</div>
-        </div>
-        <div class="form-field">
-          <label>Alerta cuando queden</label>
-          <input type="number" id="productStockMin" min="1" step="1" placeholder="5">
-          <div class="form-hint">Te avisamos cuando el stock llegue a este número.</div>
-        </div>
         <div class="form-field form-field--full">
           <div class="oferta-switch">
             <div>
@@ -2433,6 +2502,18 @@ img, svg, video, canvas { max-width: 100%; }
                 <input type="date" id="productOfertaHasta">
                 <div class="form-hint" id="ofertaVenceHint">La fecha de vencimiento la ves sólo vos, no el cliente.</div>
               </div>
+              <div class="form-field">
+                <label>Stock de la oferta</label>
+                <input type="number" id="productOfertaStock" min="0" step="1" placeholder="Ej: 24">
+                <div class="form-hint">Cuando se termina, vuelve el precio normal.</div>
+              </div>
+              <div class="form-field">
+                <label class="switch-label"><input type="checkbox" id="productOfertaAlertaOn" onchange="Admin.toggleOfertaAlerta(this.checked)"> Avisarme cuando queden pocas</label>
+                <div id="productOfertaAlertaWrap" hidden>
+                  <input type="number" id="productOfertaStockMin" min="1" step="1" placeholder="5">
+                  <div class="form-hint">Te avisamos al llegar a este número.</div>
+                </div>
+              </div>
             </div>
             <div class="form-hint" id="ofertaEstadoHint"></div>
           </div>
@@ -2451,6 +2532,67 @@ img, svg, video, canvas { max-width: 100%; }
         <button type="button" class="btn btn--ghost" onclick="Admin.closeModal('productFormModal')">Cancelar</button>
         <button type="submit" class="btn btn--primary"><i class="fa-solid fa-check"></i> Guardar producto</button>
       </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: ADVERTENCIA LIMPIAR -->
+<div class="modal" id="resetWarningModal" aria-hidden="true">
+  <div class="modal__card reset-warning">
+    <button class="modal__close" type="button" onclick="Admin.closeModal('resetWarningModal')"><i class="fa-solid fa-xmark"></i></button>
+    <div class="reset-illustration"><span class="reset-illustration__circle"></span><i class="fa-solid fa-broom"></i><b>!</b></div>
+    <h2 class="modal__title">¿Limpiar todos los datos?</h2>
+    <p class="modal__subtitle">Esto deja el súper como nuevo.</p>
+    <div class="reset-warning__list">
+      <span><i class="fa-solid fa-check"></i> Se borran productos, ventas, clientes, cobros y ofertas.</span>
+      <span><i class="fa-solid fa-check"></i> Se conserva tu cuenta para que puedas volver a entrar.</span>
+      <span><i class="fa-solid fa-triangle-exclamation"></i> No se puede deshacer.</span>
+    </div>
+    <div class="modal__actions">
+      <button class="btn btn--ghost" type="button" onclick="Admin.closeModal('resetWarningModal')">Cancelar</button>
+      <button class="btn btn--danger" type="button" onclick="Admin.openResetPassword()">Continuar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: CLAVE PARA LIMPIAR -->
+<div class="modal" id="resetPasswordModal" aria-hidden="true">
+  <div class="modal__card">
+    <button class="modal__close" type="button" onclick="Admin.closeModal('resetPasswordModal')"><i class="fa-solid fa-xmark"></i></button>
+    <h2 class="modal__title"><i class="fa-solid fa-key"></i> Confirmá tu clave</h2>
+    <p class="modal__subtitle">Ingresá la clave del súper para limpiar los datos.</p>
+    <div class="form-field">
+      <label>Clave del súper</label>
+      <input type="password" id="resetSuperPass" placeholder="Tu contraseña" autocomplete="current-password">
+    </div>
+    <div class="form-error" id="resetSuperError"></div>
+    <div class="modal__actions">
+      <button class="btn btn--ghost" type="button" onclick="Admin.closeModal('resetPasswordModal')">Cancelar</button>
+      <button class="btn btn--danger" type="button" id="resetConfirmBtn" onclick="Admin.confirmReset()"><i class="fa-solid fa-broom"></i> Limpiar todo</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: RETENCIÓN DE VENTAS -->
+<div class="modal" id="retentionModal" aria-hidden="true">
+  <div class="modal__card">
+    <button class="modal__close" type="button" onclick="Admin.closeModal('retentionModal')"><i class="fa-solid fa-xmark"></i></button>
+    <h2 class="modal__title"><i class="fa-solid fa-gear"></i> Configurar ventas</h2>
+    <p class="modal__subtitle">Elegí cuándo se guardan sólo los datos básicos de una venta.</p>
+    <div class="retention-note"><i class="fa-solid fa-circle-info"></i><span>Las ventas viejas se eliminan de la lista y queda sólo <b>total, cliente y fecha</b> en <b>Historial</b>. Las estadísticas no se pierden.</span></div>
+    <form id="retentionForm" onsubmit="Admin.saveRetention(event)">
+      <div class="retention-switch">
+        <div><b>Eliminar ventas viejas</b><small>Empieza desactivado</small></div>
+        <label class="switch"><input type="checkbox" id="retentionActive"><span class="switch__track"><span class="switch__thumb"></span></span></label>
+      </div>
+      <div id="retentionFields" class="retention-fields" hidden>
+        <div class="form-grid">
+          <div class="form-field"><label>Cada</label><input type="number" id="retentionQty" min="1" max="999" value="30"></div>
+          <div class="form-field"><label>Unidad</label><select id="retentionUnit"><option value="horas">Horas</option><option value="dias" selected>Días</option><option value="semanas">Semanas</option><option value="meses">Meses</option><option value="anios">Años</option></select></div>
+        </div>
+        <div class="form-hint">Ejemplo: 30 días = las ventas con más de 30 días pasan al Historial resumido.</div>
+      </div>
+      <div class="modal__actions"><button type="button" class="btn btn--ghost" onclick="Admin.closeModal('retentionModal')">Cancelar</button><button type="submit" class="btn btn--primary"><i class="fa-solid fa-check"></i> Guardar</button></div>
     </form>
   </div>
 </div>
@@ -2724,7 +2866,7 @@ img, svg, video, canvas { max-width: 100%; }
     </div>
     <div class="signature" style="margin-top:18px;">
       <div class="signature__brand">
-        <i class="fa-solid fa-shield-halved"></i> Mendoza Pay <span>· Luciano Mendoza</span>
+        <i class="fa-solid fa-shield-halved"></i> Zuma Suite <span>· Luciano Mendoza</span>
       </div>
     </div>
   </div>
@@ -2815,8 +2957,8 @@ const CONFIG = {
     history: 'historial.json',
     ofertas: 'ofertas.json',
     config: 'config.json',
-    turnos: 'turnos.json',
     anuncios: 'anuncios.json',
+    historialVentas: 'historial-ventas.json',
     cobros: 'cobros-caja',                    // carpeta: cobros-caja/AAAA-MM.json
     cierres: 'cobros-caja/cierres.json',      // cierres de caja de la tablet
   },
@@ -2831,10 +2973,10 @@ const LS = {
    CONTACTO  ·  cambiá estos datos por los tuyos
    ================================================================ */
 const CONTACT = {
-  brand: 'Mendoza Pay',
+  brand: 'Zuma Suite',
   owner: 'Luciano Mendoza',
   whatsapp: '5492610000000',                  // formato internacional, sin + ni espacios
-  whatsappText: '¡Hola Luciano! Te escribo desde el panel de Mendoza Pay.',
+  whatsappText: '¡Hola Luciano! Te escribo desde el panel de Zuma Suite.',
   instagram: 'lucianomdz.ok',                 // sin @
 };
 
@@ -2843,7 +2985,7 @@ const CONTACT = {
    ================================================================ */
 const state = {
   section: 'home',
-  sub: { home: 'hoy', sales: 'todas', stock: 'alertas', employees: 'turnos', customers: 'resumen', settings: '' },
+  sub: { home: 'hoy', sales: 'todas', stock: 'inventario', employees: 'cajera', customers: 'resumen', settings: '' },
   loading: false,
   busy: false,
   products: [],
@@ -2856,8 +2998,9 @@ const state = {
   cierres: [],     // cierres de caja guardados desde la tablet
   ofertas: [],     // ofertas.json: propuestas de oferta y ofertas activas
   config: {},      // config.json del súper
-  shifts: [],      // turnos del personal
+  superPassword: '',
   announcements: [], // anuncios para la app del cliente
+  archivedSales: [], // ventas resumidas por retención
   cajaMonth: null, // mes visible en la sección Caja
   cajaLoading: false,
   cajaError: null,
@@ -3898,6 +4041,8 @@ function normalizeProduct(raw) {
         activa: raw.oferta.activa !== false,
         precio: precioOf,
         stock: (raw.oferta.stock !== undefined && raw.oferta.stock !== null && raw.oferta.stock !== '') ? num(raw.oferta.stock) : null,
+        stockMin: num(raw.oferta.stockMin) > 0 ? Math.max(1, Math.round(num(raw.oferta.stockMin))) : 5,
+        alertaActiva: raw.oferta.alertaActiva === true,
         desde: raw.oferta.desde || null,
         hasta: raw.oferta.hasta || null,
         por: str(raw.oferta.por),
@@ -3940,11 +4085,26 @@ function unidadesVendidas(productId, desdeIso) {
   return total;
 }
 
-/** Stock disponible de un producto (null si nunca se cargó) */
+/** Stock disponible de una oferta (y compatibilidad con stock viejo). */
 function stockDe(p) {
-  if (!p || p.stock === null || p.stock === undefined) return null;
-  const vendidas = unidadesVendidas(p.id, p.stockDesde);
-  return { cargado: num(p.stock), vendidas, disponible: num(p.stock) - vendidas };
+  const of = p && p.oferta;
+  if (of && of.activa !== false && of.stock !== null && of.stock !== undefined) {
+    const vendidas = unidadesVendidas(p.id, of.desde);
+    return {
+      cargado: num(of.stock),
+      vendidas,
+      disponible: num(of.stock) - vendidas,
+      stockMin: of.stockMin || 5,
+      alertaActiva: of.alertaActiva === true,
+      oferta: true,
+    };
+  }
+  /* Productos viejos que ya tenían stock general siguen mostrando su dato. */
+  if (p && p.stock !== null && p.stock !== undefined) {
+    const vendidas = unidadesVendidas(p.id, p.stockDesde);
+    return { cargado: num(p.stock), vendidas, disponible: num(p.stock) - vendidas, stockMin: p.stockMin || 5, alertaActiva: true, oferta: false };
+  }
+  return null;
 }
 
 /** Celda de stock para la tabla de productos */
@@ -4156,10 +4316,10 @@ async function loadAllData() {
       ghReadJSON(CONFIG.files.history),
       ghReadJSON(CONFIG.files.ofertas),
       ghReadJSON(CONFIG.files.config),
-      ghReadJSON(CONFIG.files.turnos),
       ghReadJSON(CONFIG.files.anuncios),
+      ghReadJSON(CONFIG.files.historialVentas),
     ]);
-    const [pRes, uRes, sRes, cRes, hRes, oRes, cfgRes, shRes, anRes] = results;
+    const [pRes, uRes, sRes, cRes, hRes, oRes, cfgRes, anRes, arRes] = results;
 
     state.products = (pRes.status === 'fulfilled' && Array.isArray(pRes.value.data))
       ? pRes.value.data.map(normalizeProduct).filter(Boolean) : [];
@@ -4179,11 +4339,15 @@ async function loadAllData() {
 
     state.config = (cfgRes.status === 'fulfilled' && cfgRes.value.data && typeof cfgRes.value.data === 'object')
       ? cfgRes.value.data : {};
+    try {
+      const pw = await ZumaTenant.rpc('zuma_admin_super_password', { p_token: DB_TOKEN });
+      state.superPassword = (pw && pw.password) || '';
+    } catch (e) { state.superPassword = ''; }
 
-    state.shifts = (shRes.status === 'fulfilled' && Array.isArray(shRes.value.data))
-      ? shRes.value.data.filter(t => t && t.cajera) : [];
     state.announcements = (anRes.status === 'fulfilled' && Array.isArray(anRes.value.data))
       ? anRes.value.data.filter(a => a && a.id) : [];
+    state.archivedSales = (arRes.status === 'fulfilled' && Array.isArray(arRes.value.data))
+      ? arRes.value.data.filter(a => a && a.fecha) : [];
 
     // Historial: si existe se usa como fuente; si no, se conserva el índice local
     // (guardamos el registro COMPLETO en memoria para poder descontar stock de
@@ -4217,6 +4381,7 @@ async function loadAllData() {
     state.loading = false;
     /* Ofertas que vencieron o se quedaron sin unidades: se cierran solas */
     setTimeout(function () { try { cerrarOfertasVencidas(); } catch (e) {} }, 400);
+    setTimeout(function () { try { procesarRetencionVentas(); } catch (e) {} }, 900);
   }
 }
 
@@ -4276,7 +4441,7 @@ const Scanner = (() => {
   function start() {
     if (!isOpen) return;
     if (typeof Html5Qrcode === 'undefined') {
-      setStatus('Librería de escaneo no disponible. Usá la entrada manual.', 'error');
+      setStatus('No se pudo abrir la cámara. Usá la entrada manual.', 'error');
       return;
     }
     if (scanning) return;
@@ -4284,11 +4449,18 @@ const Scanner = (() => {
     const readerEl = document.getElementById('admin-qr-reader');
     if (!readerEl) return;
     readerEl.innerHTML = '';
-
-    try {
-      html5 = new Html5Qrcode('admin-qr-reader');
-      html5.start(
-        { facingMode: 'environment' },
+    const attempts = [{ facingMode: 'environment' }, { facingMode: 'user' }, true];
+    let idx = 0;
+    const tryStart = () => {
+      if (!isOpen) return;
+      if (idx >= attempts.length) {
+        setStatus('No se pudo acceder a la cámara. Permitila en el navegador o usá la entrada manual.', 'error');
+        return;
+      }
+      const inst = new Html5Qrcode('admin-qr-reader');
+      html5 = inst;
+      inst.start(
+        attempts[idx++],
         { fps: 10, qrbox: { width: 250, height: 250 }, aspectRatio: 1.0 },
         (decoded) => handleDetection(decoded),
         () => {}
@@ -4298,12 +4470,12 @@ const Scanner = (() => {
         setStatus('Apuntá al código de barras…');
       }).catch((err) => {
         console.warn('[Scanner] Error:', err);
-        if (isOpen) setStatus('No se pudo acceder a la cámara. Usá la entrada manual.', 'error');
+        try { inst.clear(); } catch (e) {}
+        html5 = null;
+        tryStart();
       });
-    } catch (e) {
-      console.warn('[Scanner] Catch:', e);
-      if (isOpen) setStatus('Error al iniciar la cámara. Usá la entrada manual.', 'error');
-    }
+    };
+    tryStart();
   }
 
   function stop() {
@@ -4375,12 +4547,40 @@ const Scanner = (() => {
     el.className = 'scanner-status' + (type ? ' ' + type : '');
   }
 
-  return { open, close, confirmManual, skip };
+  return { open, close, start, confirmManual, skip };
 })();
+window.addEventListener('zuma-camera-ready', function () {
+  if (document.getElementById('scannerModal')?.classList.contains('active')) Scanner.start();
+});
 
 document.getElementById('scannerManualInput')?.addEventListener('keypress', (e) => {
   if (e.key === 'Enter') Scanner.confirmManual();
 });
+
+﻿/* Navegación nativa del Dashboard: el retroceso del teléfono vuelve a la sección anterior. */
+let historyMuted = false;
+function pushDashboardHistory() {
+  if (historyMuted) return;
+  try { history.pushState({ section: state.section, sub: currentSub() }, ''); } catch (e) {}
+}
+function initDashboardHistory() {
+  try {
+    history.replaceState({ section: state.section, sub: currentSub() }, '');
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  } catch (e) {}
+  window.addEventListener('popstate', function (e) {
+    if (historyMuted) return;
+    const modal = topModal();
+    if (modal) { closeModal(modal.id); return; }
+    const st = e.state;
+    if (!st || !st.section) return;
+    historyMuted = true;
+    state.section = st.section;
+    if (st.sub) state.sub[st.section] = st.sub;
+    renderAll();
+    historyMuted = false;
+  });
+}
 
 /* ================================================================
    ROUTER / RENDER
@@ -4409,21 +4609,20 @@ const SUBSECTIONS = {
     { id: 'historial',label: 'Historial' },
   ],
   stock: [
-    { id: 'alertas',   label: 'Alertas' },
     { id: 'inventario',label: 'Inventario' },
+    { id: 'alertas',   label: 'Alertas' },
     { id: 'sinventas', label: 'Sin ventas' },
     { id: 'ofertas',   label: 'Ofertas' },
   ],
   employees: [
-    { id: 'turnos',  label: 'Turnos' },
+    { id: 'cajera',  label: 'Cajera' },
     { id: 'ventas',  label: 'Ventas' },
     { id: 'caja',    label: 'Caja' },
-    { id: 'permisos',label: 'Permisos' },
   ],
   customers: [
     { id: 'resumen',  label: 'Resumen' },
     { id: 'nuevos',   label: 'Nuevos' },
-    { id: 'top',      label: 'Top clientes' },
+    { id: 'clientes', label: 'Clientes' },
     { id: 'anuncios', label: 'Anuncios' },
   ],
   settings: [],
@@ -4433,14 +4632,14 @@ const SECTION_ALIASES = {
   dashboard: ['home', 'hoy'],
   products: ['stock', 'inventario'],
   ofertas: ['stock', 'ofertas'],
-  cajeras: ['employees', 'turnos'],
+  cajeras: ['employees', 'cajera'],
   caja: ['employees', 'caja'],
   users: ['customers', 'resumen'],
   history: ['sales', 'historial'],
   sales: ['sales', 'todas'],
   home: ['home', 'hoy'],
-  stock: ['stock', 'alertas'],
-  employees: ['employees', 'turnos'],
+  stock: ['stock', 'inventario'],
+  employees: ['employees', 'cajera'],
   customers: ['customers', 'resumen'],
   settings: ['settings', ''],
 };
@@ -4453,6 +4652,7 @@ function setSection(id, sub) {
   const pair = SECTION_ALIASES[id] || [id, defaultSub(id)];
   state.section = pair[0];
   state.sub[state.section] = sub || pair[1] || defaultSub(state.section);
+  pushDashboardHistory();
 }
 function currentSub() {
   const list = SUBSECTIONS[state.section] || [];
@@ -4482,13 +4682,12 @@ function badgeCount(id) {
   if (id === 'stock') {
     const low = state.products.filter(p => {
       const s = stockDe(p);
-      return s && s.disponible <= (p.stockMin || 5);
+      return s && s.alertaActiva && s.disponible <= (s.stockMin || 5);
     }).length;
     return `<span class="nav-item__badge" ${low ? 'style="background:#DC2626;color:#fff;"' : ''}>${low}</span>`;
   }
   if (id === 'employees') {
-    const active = (state.shifts || []).filter(t => t.activo && t.inicio && isToday(t.inicio)).length;
-    return `<span class="nav-item__badge" ${active ? 'style="background:#059669;color:#fff;"' : ''}>${active}</span>`;
+    return `<span class="nav-item__badge">${state.cajeras.length}</span>`;
   }
   if (id === 'sales') {
     const hoy = state.sales.filter(s => isToday(s.fecha)).length;
@@ -4522,10 +4721,13 @@ function renderTopbar() {
 function renderSubnav() {
   const list = SUBSECTIONS[state.section] || [];
   if (!list.length) return '';
+  const gear = state.section === 'sales'
+    ? '<button class="subnav__gear" type="button" data-action="retention" title="Configurar ventas"><i class="fa-solid fa-gear"></i></button>'
+    : '';
   return '<div class="subnav">' + list.map(s =>
     '<button class="subnav__tab' + (s.id === currentSub() ? ' is-on' : '') + '" type="button" data-action="sub" data-sub="' + s.id + '">' +
       s.label + '</button>'
-  ).join('') + '</div>';
+  ).join('') + gear + '</div>';
 }
 
 function renderContent() {
@@ -4591,14 +4793,31 @@ function ventaAnulada(s) {
   return ESTADOS_ANULADA.indexOf(str(s && s.estado).toLowerCase()) > -1;
 }
 function ventaValida(s) { return s && !ventaAnulada(s); }
+function ventasArchivadasComoVentas() {
+  return (state.archivedSales || []).map(a => ({
+    id: 'arch_' + (a.id || a.fecha),
+    numero: '',
+    fecha: a.fecha,
+    cliente: { nombre: a.cliente || 'Consumidor final' },
+    cajera: '',
+    total: num(a.total),
+    items: [],
+    pago: null,
+    estado: 'confirmada',
+    archivada: true,
+  }));
+}
 function ventasHoy() {
-  return state.sales.filter(s => ventaValida(s) && isToday(s.fecha));
+  return state.sales.filter(s => ventaValida(s) && isToday(s.fecha))
+    .concat(ventasArchivadasComoVentas().filter(s => isToday(s.fecha)));
 }
 function ventasDesde(desde) {
-  return state.sales.filter(s => ventaValida(s) && new Date(s.fecha) >= desde);
+  return state.sales.filter(s => ventaValida(s) && new Date(s.fecha) >= desde)
+    .concat(ventasArchivadasComoVentas().filter(s => new Date(s.fecha) >= desde));
 }
 function ventasMesActual() {
-  return monthSales(state.sales.filter(ventaValida), curMonthKey());
+  return monthSales(state.sales.filter(ventaValida), curMonthKey())
+    .concat(monthSales(ventasArchivadasComoVentas(), curMonthKey()));
 }
 function totalVentas(list) {
   return (list || []).reduce((a, s) => a + num(s.total), 0);
@@ -4650,7 +4869,7 @@ function serieUltimosDias(dias) {
   for (let i = dias - 1; i >= 0; i--) {
     const d = daysAgo(i);
     const key = dayKey(d);
-    const total = state.sales.filter(s => ventaValida(s) && dayKey(new Date(s.fecha)) === key)
+    const total = state.sales.concat(ventasArchivadasComoVentas()).filter(s => ventaValida(s) && dayKey(new Date(s.fecha)) === key)
       .reduce((a, s) => a + num(s.total), 0);
     out.push({ label: d.toLocaleDateString('es-AR', { weekday: 'short' }).replace('.', ''), date: d, total });
   }
@@ -4661,7 +4880,7 @@ function serieMesActual() {
   const out = [];
   for (let i = 1; i <= days; i++) {
     const key = curMonthKey() + '-' + String(i).padStart(2, '0');
-    const total = state.sales.filter(s => ventaValida(s) && dayKey(new Date(s.fecha)) === key)
+    const total = state.sales.concat(ventasArchivadasComoVentas()).filter(s => ventaValida(s) && dayKey(new Date(s.fecha)) === key)
       .reduce((a, s) => a + num(s.total), 0);
     out.push({ label: (i === 1 || i % 5 === 0) ? String(i) : '', date: new Date(curMonthKey() + '-' + String(i).padStart(2, '0') + 'T12:00:00'), total });
   }
@@ -4717,6 +4936,8 @@ function renderHomeGroup() {
   const label = sub === 'mes' ? monthLabel(curMonthKey()) : sub === 'semana' ? 'Esta semana' : 'Hoy';
   const total = totalVentas(period);
   const count = tickets(period);
+  const hoyTotal = totalVentas(today);
+  const hoyCount = tickets(today);
   const top = productoTop(period);
   const cash = cajaPorMedio(today);
   const serie = sub === 'mes' ? serieMesActual() : serieUltimosDias(7);
@@ -4734,7 +4955,14 @@ function renderHomeGroup() {
     </div>
 
     <div class="kpi-grid">
-      ${cardKpi('Ventas de ' + label.toLowerCase(), formatPrice(total), count + (count === 1 ? ' ticket' : ' tickets'), 'fa-sack-dollar', 'blue')}
+      <div class="kpi-card kpi-card--hero">
+        <div class="hero-kpi__art" aria-hidden="true"><i class="fa-solid fa-sun"></i><span></span><b></b></div>
+        <div class="hero-kpi__body">
+          <div class="kpi-card__top"><i class="fa-solid fa-bolt"></i> Ventas de hoy</div>
+          <b>${formatPrice(hoyTotal)}</b>
+          <small>${hoyCount} ${hoyCount === 1 ? 'ticket' : 'tickets'} · ${new Date().toLocaleDateString('es-AR', { day: '2-digit', month: 'short' })}</small>
+        </div>
+      </div>
       ${cardKpi('Esta semana', formatPrice(totalVentas(week)), tickets(week) + ' tickets', 'fa-calendar-week', 'violet')}
       ${cardKpi('Este mes', formatPrice(totalVentas(month)), tickets(month) + ' tickets', 'fa-calendar-days', 'green')}
       ${cardKpi('Ticket promedio', formatPrice(promedioTicket(period)), 'de ' + label.toLowerCase(), 'fa-receipt', 'amber')}
@@ -4772,7 +5000,7 @@ function renderHomeGroup() {
     </div>
 
     <div class="quick-actions-row">
-      <button class="quick-action" data-action="go" data-id="employees"><i class="fa-solid fa-user-clock"></i><span>Quién está de turno</span><b>${(state.shifts || []).filter(t => t.activo && t.inicio && isToday(t.inicio)).length} activos</b></button>
+      <button class="quick-action" data-action="go" data-id="sales"><i class="fa-solid fa-chart-simple"></i><span>Ventas de hoy</span><b>${tickets(today)} tickets</b></button>
       <button class="quick-action" data-action="go" data-id="customers"><i class="fa-solid fa-user-plus"></i><span>Clientes nuevos hoy</span><b>${state.users.filter(u => u.fechaRegistro && isToday(u.fechaRegistro)).length}</b></button>
       <button class="quick-action" onclick="Admin.openAnnouncements()"><i class="fa-solid fa-bullhorn"></i><span>Anuncio para clientes</span><b>${state.announcements.filter(a => a.activo !== false).length} activos</b></button>
     </div>
@@ -4782,11 +5010,11 @@ function renderHomeGroup() {
 function renderSalesGroup() {
   const sub = currentSub();
   if (sub === 'todas') return renderSales();
-  if (sub === 'historial') return renderHistory();
+  if (sub === 'historial') return renderArchivedSales();
   if (sub === 'dias') {
     const serie = serieUltimosDias(14);
     const rows = serie.slice().reverse().map(x => {
-      const list = state.sales.filter(s => ventaValida(s) && dayKey(new Date(s.fecha)) === dayKey(x.date));
+      const list = state.sales.concat(ventasArchivadasComoVentas()).filter(s => ventaValida(s) && dayKey(new Date(s.fecha)) === dayKey(x.date));
       return `<tr><td><b>${x.date.toLocaleDateString('es-AR', { weekday: 'short', day: '2-digit', month: 'short' })}</b></td><td>${tickets(list)}</td><td>${formatPrice(totalVentas(list))}</td><td>${list.length ? formatPrice(promedioTicket(list)) : '—'}</td></tr>`;
     }).join('');
     return `<div class="dash-head"><div class="dash-head__info"><div class="dash-head__title"><i class="fa-solid fa-calendar-days"></i> Ventas por día</div><div class="dash-head__sub">Últimos 14 días</div></div></div>
@@ -4800,7 +5028,7 @@ function renderSalesGroup() {
       ini.setDate(ini.getDate() - i * 7);
       const fin = new Date(ini);
       fin.setDate(fin.getDate() + 7);
-      const list = state.sales.filter(s => ventaValida(s) && new Date(s.fecha) >= ini && new Date(s.fecha) < fin);
+      const list = state.sales.concat(ventasArchivadasComoVentas()).filter(s => ventaValida(s) && new Date(s.fecha) >= ini && new Date(s.fecha) < fin);
       semanas.push({ ini, list });
     }
     const rows = semanas.slice().reverse().map(x => `<tr><td><b>Semana del ${x.ini.toLocaleDateString('es-AR', { day: '2-digit', month: 'short' })}</b></td><td>${tickets(x.list)}</td><td>${formatPrice(totalVentas(x.list))}</td><td>${x.list.length ? formatPrice(promedioTicket(x.list)) : '—'}</td></tr>`).join('');
@@ -4830,15 +5058,16 @@ function renderStockGroup() {
   const sub = currentSub();
   if (sub === 'ofertas') return renderOfertas();
   const conStock = state.products.map(p => ({ p, s: stockDe(p) })).filter(x => x.s);
-  const low = conStock.filter(x => x.s.disponible <= (x.p.stockMin || 5));
+  const low = conStock.filter(x => x.s.alertaActiva && x.s.disponible <= (x.s.stockMin || 5));
   const sinCargar = state.products.filter(p => !stockDe(p));
   if (sub === 'inventario') {
     const rows = state.products.slice().sort((a, b) => a.name.localeCompare(b.name)).map(p => {
       const s = stockDe(p);
-      return `<tr><td><b>${escapeHtml(p.name)}</b><div class="data-table__secondary">${escapeHtml(p.id)}</div></td><td>${formatPrice(p.price)}</td><td>${s ? s.disponible : '<span class="badge badge--gray">Sin cargar</span>'}</td><td>${p.stockMin || 5}</td><td><button class="btn btn--sm btn--secondary" data-action="product" data-id="${escapeHtml(p.id)}"><i class="fa-solid fa-pen"></i> Editar</button></td></tr>`;
+      const of = p.oferta && p.oferta.activa !== false && p.oferta.precio;
+      return `<tr class="${of ? 'stock-row--offer' : ''}"><td><div class="product-cell"><span class="product-cell__art ${of ? 'is-offer' : ''}"><i class="fa-solid ${of ? 'fa-bolt' : 'fa-box'}"></i></span><span><b>${escapeHtml(p.name)}</b><small>${escapeHtml(p.id)}${of ? ' · OFERTA' : ''}</small></span></div></td><td>${formatPrice(p.price)}${of ? '<div class="data-table__secondary">Oferta ' + formatPrice(p.oferta.precio) + '</div>' : ''}</td><td>${s ? s.disponible + ' u.' : '<span class="badge badge--gray">Sin oferta</span>'}</td><td>${s && s.alertaActiva ? s.stockMin : '—'}</td><td><button class="btn btn--sm btn--secondary" data-action="product" data-id="${escapeHtml(p.id)}"><i class="fa-solid fa-pen"></i> Editar</button></td></tr>`;
     }).join('');
-    return `<div class="dash-head"><div class="dash-head__info"><div class="dash-head__title"><i class="fa-solid fa-boxes-stacked"></i> Inventario</div><div class="dash-head__sub">${state.products.length} productos · ${low.length} con stock bajo</div></div><div class="dash-head__actions"><button class="btn btn--primary" onclick="Admin.openProductForm()"><i class="fa-solid fa-plus"></i> Nuevo producto</button></div></div>
-      <div class="card"><div class="card__body" style="padding:0;"><div class="table-wrap"><table class="data-table"><thead><tr><th>Producto</th><th>Precio</th><th>Stock</th><th>Alerta</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div></div>`;
+    return `<div class="dash-head"><div class="dash-head__info"><div class="dash-head__title"><i class="fa-solid fa-boxes-stacked"></i> Inventario</div><div class="dash-head__sub">${state.products.length} productos · ${low.length} ofertas con stock bajo</div></div><div class="dash-head__actions"><button class="btn btn--primary" onclick="Admin.openProductForm()"><i class="fa-solid fa-plus"></i> Nuevo producto</button></div></div>
+      <div class="card"><div class="card__body" style="padding:0;"><div class="table-wrap"><table class="data-table"><thead><tr><th>Producto</th><th>Precio</th><th>Stock oferta</th><th>Alerta</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div></div>`;
   }
   if (sub === 'sinventas') {
     const limite = daysAgo(14);
@@ -4846,36 +5075,43 @@ function renderStockGroup() {
     return `<div class="dash-head"><div class="dash-head__info"><div class="dash-head__title"><i class="fa-solid fa-box-open"></i> Productos sin ventas</div><div class="dash-head__sub">Sin movimiento en los últimos 14 días</div></div></div>
       <div class="card"><div class="card__body" style="padding:0;">${rows ? '<div class="table-wrap"><table class="data-table"><thead><tr><th>Producto</th><th>Última venta</th><th>Precio</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' : emptyMini('fa-chart-line', 'Todo se está vendiendo', 'No hay productos frenados hace 14 días.')}</div></div>`;
   }
-  const lowRows = low.slice().sort((a, b) => a.s.disponible - b.s.disponible).map(x => `<tr><td><b>${escapeHtml(x.p.name)}</b></td><td><span class="badge ${x.s.disponible <= 0 ? 'badge--red' : 'badge--amber'}">${x.s.disponible <= 0 ? 'Sin stock' : x.s.disponible + ' u.'}</span></td><td>${x.p.stockMin || 5}</td><td><button class="btn btn--sm btn--secondary" data-action="product" data-id="${escapeHtml(x.p.id)}"><i class="fa-solid fa-plus"></i> Cargar</button></td></tr>`).join('');
-  return `<div class="dash-head"><div class="dash-head__info"><div class="dash-head__title"><i class="fa-solid fa-triangle-exclamation"></i> Alertas de stock</div><div class="dash-head__sub">${low.length} productos necesitan atención</div></div><div class="dash-head__actions"><button class="btn btn--primary btn--sm" data-action="sub" data-sub="inventario"><i class="fa-solid fa-plus"></i> Cargar stock</button></div></div>
-    <div class="kpi-grid"><div class="kpi-card kpi-card--red"><div class="kpi-card__top"><span class="kpi-card__icon"><i class="fa-solid fa-triangle-exclamation"></i></span>Stock bajo</div><b>${low.length}</b><small>Con alerta</small></div><div class="kpi-card kpi-card--amber"><div class="kpi-card__top"><span class="kpi-card__icon"><i class="fa-solid fa-box-open"></i></span>Sin cargar</div><b>${sinCargar.length}</b><small>Productos</small></div></div>
-    <div class="card"><div class="card__body" style="padding:0;">${lowRows ? '<div class="table-wrap"><table class="data-table"><thead><tr><th>Producto</th><th>Quedan</th><th>Alerta</th><th></th></tr></thead><tbody>' + lowRows + '</tbody></table></div>' : emptyMini('fa-circle-check', 'Stock al día', 'No hay productos por agotarse.')}</div></div>`;
+  const lowRows = low.slice().sort((a, b) => a.s.disponible - b.s.disponible).map(x => `<tr><td><b>${escapeHtml(x.p.name)}</b></td><td><span class="badge ${x.s.disponible <= 0 ? 'badge--red' : 'badge--amber'}">${x.s.disponible <= 0 ? 'Sin stock' : x.s.disponible + ' u.'}</span></td><td>${x.s.stockMin || 5}</td><td><button class="btn btn--sm btn--secondary" data-action="product" data-id="${escapeHtml(x.p.id)}"><i class="fa-solid fa-plus"></i> Cargar</button></td></tr>`).join('');
+  return `<div class="dash-head"><div class="dash-head__info"><div class="dash-head__title"><i class="fa-solid fa-triangle-exclamation"></i> Alertas de stock</div><div class="dash-head__sub">${low.length} ofertas necesitan atención</div></div><div class="dash-head__actions"><button class="btn btn--primary btn--sm" data-action="sub" data-sub="inventario"><i class="fa-solid fa-plus"></i> Cargar stock</button></div></div>
+    <div class="kpi-grid"><div class="kpi-card kpi-card--red"><div class="kpi-card__top"><span class="kpi-card__icon"><i class="fa-solid fa-triangle-exclamation"></i></span>Stock bajo</div><b>${low.length}</b><small>Ofertas con alerta</small></div><div class="kpi-card kpi-card--amber"><div class="kpi-card__top"><span class="kpi-card__icon"><i class="fa-solid fa-box-open"></i></span>Sin oferta</div><b>${sinCargar.length}</b><small>Productos</small></div></div>
+    <div class="card"><div class="card__body" style="padding:0;">${lowRows ? '<div class="table-wrap"><table class="data-table"><thead><tr><th>Producto</th><th>Quedan</th><th>Alerta</th><th></th></tr></thead><tbody>' + lowRows + '</tbody></table></div>' : emptyMini('fa-circle-check', 'Stock al día', 'No hay ofertas por agotarse.')}</div></div>`;
 }
 
-function renderEmployeesGroup() {
+﻿function renderEmployeesGroup() {
   const sub = currentSub();
   if (sub === 'caja') return renderCaja();
-  if (sub === 'permisos') {
-    const rows = state.cajeras.map(c => `<tr><td><b>${escapeHtml(c.nombre)}</b><div class="data-table__secondary">${escapeHtml(c.usuario || '')}</div></td><td>${c.role === 'pos' ? 'Punto' : 'Cajera'}</td><td>${c.puedeDescuento ? '<span class="badge badge--green">Sí</span>' : '<span class="badge badge--gray">No</span>'}</td><td><button class="btn btn--sm ${c.puedeDescuento ? 'btn--secondary' : 'btn--primary'}" data-action="toggleDiscount" data-id="${escapeHtml(String(c.id))}">${c.puedeDescuento ? 'Quitar permiso' : 'Dar permiso'}</button></td></tr>`).join('');
-    return `<div class="dash-head"><div class="dash-head__info"><div class="dash-head__title"><i class="fa-solid fa-key"></i> Permisos de descuento</div><div class="dash-head__sub">Quién puede aplicar descuentos en la caja</div></div></div>
-      <div class="card"><div class="card__body" style="padding:0;">${rows ? '<div class="table-wrap"><table class="data-table"><thead><tr><th>Cajera</th><th>Rol</th><th>Descuento</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' : emptyMini('fa-user-tie', 'No hay cajeras', 'Creá una cuenta desde Cajeras.')}</div></div>`;
-  }
-  const today = ventasHoy();
   if (sub === 'ventas') {
-    const names = {};
-    today.forEach(s => { const n = s.cajera || 'Sin asignar'; names[n] = names[n] || []; names[n].push(s); });
-    const rows = Object.keys(names).sort((a, b) => totalVentas(names[b]) - totalVentas(names[a])).map(n => `<tr><td><b>${escapeHtml(n)}</b></td><td>${tickets(names[n])}</td><td>${formatPrice(totalVentas(names[n]))}</td></tr>`).join('');
-    return `<div class="dash-head"><div class="dash-head__info"><div class="dash-head__title"><i class="fa-solid fa-chart-simple"></i> Ventas por cajera</div><div class="dash-head__sub">Hoy · ${formatPrice(totalVentas(today))}</div></div></div>
-      <div class="card"><div class="card__body" style="padding:0;"><div class="table-wrap"><table class="data-table"><thead><tr><th>Cajera</th><th>Tickets</th><th>Vendido</th></tr></thead><tbody>${rows || '<tr><td colspan="3">Todavía no hay ventas hoy</td></tr>'}</tbody></table></div></div></div>`;
+    const list = state.sales.filter(ventaValida).slice(0, 200);
+    const rows = list.map(s => `<tr data-action="sale" data-id="${escapeHtml(s.id)}"><td><b>${escapeHtml(s.cajera || 'Sin asignar')}</b></td><td>${escapeHtml(clienteNombre(s))}</td><td>${fmtFechaHora(s.fecha)}</td><td>${formatPrice(s.total)}</td><td><span class="badge badge--gray">${escapeHtml(metodoLabel(metodoDeVenta(s)))}</span></td></tr>`).join('');
+    return `<div class="dash-head"><div class="dash-head__info"><div class="dash-head__title"><i class="fa-solid fa-receipt"></i> Ventas por cajera</div><div class="dash-head__sub">Cada venta con el nombre de quien atendió</div></div></div>
+      <div class="card"><div class="card__body" style="padding:0;">${rows ? '<div class="table-wrap"><table class="data-table"><thead><tr><th>Cajera</th><th>Cliente</th><th>Fecha</th><th>Total</th><th>Pago</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : emptyMini('fa-receipt', 'Todavía no hay ventas', 'Las ventas aparecen acá con la cajera que atendió.')}</div></div>`;
   }
-  const activos = (state.shifts || []).filter(t => t.activo && t.inicio && isToday(t.inicio));
-  const rows = activos.map(t => {
-    const ventas = today.filter(s => s.cajera === t.cajera);
-    return `<tr><td><b>${escapeHtml(t.cajera)}</b></td><td>${t.caja ? escapeHtml(t.caja) : '—'}</td><td>${t.inicio ? fmtHora(t.inicio) : '—'}</td><td>${tickets(ventas)}</td><td>${formatPrice(totalVentas(ventas))}</td><td><button class="btn btn--sm btn--secondary" data-action="cerrarCaja" data-name="${escapeHtml(t.cajera)}"><i class="fa-solid fa-cash-register"></i> Cerrar caja</button></td></tr>`;
+  const today = new Date();
+  const rows = state.cajeras.map(c => {
+    const ventas = state.sales.filter(s => ventaValida(s) && s.cajera === c.nombre);
+    const mes = ventas.filter(s => monthKey(new Date(s.fecha)) === curMonthKey());
+    return `<tr>
+      <td><div class="cashier-cell"><span class="cashier-avatar">${escapeHtml(initials(c.nombre, ''))}</span><span><b>${escapeHtml(c.nombre)}</b><small>${escapeHtml(c.usuario || '')}</small></span></div></td>
+      <td>${c.role === 'pos' ? 'Punto' : 'Cajera'}</td>
+      <td>${ventas.length}</td>
+      <td>${formatPrice(totalVentas(mes))}</td>
+      <td><span class="badge ${c.activa ? 'badge--green' : 'badge--gray'}">${c.activa ? 'Activa' : 'Inactiva'}</span></td>
+      <td><div class="table-actions">
+        <button class="row-action" type="button" data-action="cajera" data-id="${escapeHtml(String(c.id))}" title="Ver ventas"><i class="fa-solid fa-eye"></i></button>
+        <button class="row-action" type="button" data-action="editCajera" data-id="${escapeHtml(String(c.id))}" title="Editar"><i class="fa-solid fa-pen"></i></button>
+        <button class="row-action" type="button" data-action="deleteCajera" data-id="${escapeHtml(String(c.id))}" title="Eliminar"><i class="fa-solid fa-trash-can"></i></button>
+        <button class="row-action ${c.puedeDescuento ? 'row-action--ok' : ''}" type="button" data-action="toggleDiscount" data-id="${escapeHtml(String(c.id))}" title="${c.puedeDescuento ? 'Quitar descuento' : 'Permitir descuento'}"><i class="fa-solid fa-percent"></i></button>
+      </div></td>
+    </tr>`;
   }).join('');
-  return `<div class="dash-head"><div class="dash-head__info"><div class="dash-head__title"><i class="fa-solid fa-user-clock"></i> Turnos de hoy</div><div class="dash-head__sub">${activos.length} personas en turno</div></div><div class="dash-head__actions"><button class="btn btn--primary btn--sm" data-action="go" data-id="employees"><i class="fa-solid fa-cash-register"></i> Ir a Caja</button></div></div>
-    <div class="card"><div class="card__body" style="padding:0;">${rows ? '<div class="table-wrap"><table class="data-table"><thead><tr><th>Cajera</th><th>Caja</th><th>Entró</th><th>Tickets</th><th>Vendido</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' : emptyMini('fa-clock', 'No hay turnos abiertos', 'Cuando una cajera entra a Caja o Punto, aparece acá.')}</div></div>`;
+  return `<div class="dash-head"><div class="dash-head__info"><div class="dash-head__title"><i class="fa-solid fa-user-tie"></i> Cajeras</div><div class="dash-head__sub">${state.cajeras.length} cuentas · ventas y permisos</div></div><div class="dash-head__actions"><button class="btn btn--primary" onclick="Admin.openCajeraForm()"><i class="fa-solid fa-plus"></i> Nueva cajera</button></div></div>
+    <div class="card"><div class="card__body" style="padding:0;">${rows ? '<div class="table-wrap"><table class="data-table"><thead><tr><th>Cajera</th><th>Rol</th><th>Ventas</th><th>Este mes</th><th>Estado</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' : emptyMini('fa-user-tie', 'No hay cajeras', 'Creá la primera cuenta para empezar.')}</div></div>`;
 }
+
 
 function renderCustomersGroup() {
   const sub = currentSub();
@@ -4886,12 +5122,39 @@ function renderCustomersGroup() {
     return `<div class="dash-head"><div class="dash-head__info"><div class="dash-head__title"><i class="fa-solid fa-user-plus"></i> Clientes nuevos</div><div class="dash-head__sub">${nuevos.length} hoy</div></div></div>
       <div class="card"><div class="card__body" style="padding:0;">${rows ? '<div class="table-wrap"><table class="data-table"><thead><tr><th>Cliente</th><th>DNI</th><th>Celular</th><th>Se sumó</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : emptyMini('fa-user-plus', 'Todavía no hay clientes nuevos hoy', 'Cuando se registren en Zuma, aparecen acá.')}</div></div>`;
   }
-  if (sub === 'top') {
-    const top = state.users.slice().sort((a, b) => num(b.totalGastado) - num(a.totalGastado)).slice(0, 20);
-    const rows = top.map((u, i) => `<tr><td><span class="rank">${i + 1}</span></td><td><b>${escapeHtml([u.nombre, u.apellido].filter(Boolean).join(' '))}</b><div class="data-table__secondary">${escapeHtml(u.dni || '')}</div></td><td>${u.compras || 0}</td><td>${formatPrice(u.totalGastado)}</td></tr>`).join('');
-    return `<div class="dash-head"><div class="dash-head__info"><div class="dash-head__title"><i class="fa-solid fa-ranking-star"></i> Clientes que más compran</div><div class="dash-head__sub">Ranking por gasto acumulado</div></div></div>
-      <div class="card"><div class="card__body" style="padding:0;">${rows ? '<div class="table-wrap"><table class="data-table"><thead><tr><th>#</th><th>Cliente</th><th>Compras</th><th>Gastado</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : emptyMini('fa-users', 'Sin clientes todavía', 'El ranking aparece cuando se registren.')}</div></div>`;
+﻿  if (sub === 'clientes') {
+    const map = {};
+    state.sales.filter(ventaValida).forEach(s => {
+      const dni = saleClientDni(s);
+      const nombre = clienteNombre(s);
+      if (!dni && nombre === 'Consumidor final') return;
+      const key = dni || nombre.toLowerCase();
+      if (!map[key]) map[key] = { nombre, dni, compras: 0, total: 0, ultima: null };
+      map[key].compras++;
+      map[key].total += num(s.total);
+      if (!map[key].ultima || new Date(s.fecha) > new Date(map[key].ultima)) map[key].ultima = s.fecha;
+    });
+    (state.archivedSales || []).forEach(a => {
+      const key = 'arch_' + String(a.cliente || 'Consumidor final').toLowerCase();
+      if (!map[key]) map[key] = { nombre: a.cliente || 'Consumidor final', dni: '', compras: 0, total: 0, ultima: null };
+      map[key].compras++;
+      map[key].total += num(a.total);
+      if (!map[key].ultima || new Date(a.fecha) > new Date(map[key].ultima)) map[key].ultima = a.fecha;
+    });
+    state.users.forEach(u => {
+      if (num(u.compras) <= 0 && num(u.totalGastado) <= 0) return;
+      const key = u.dni || (String(u.nombre || '') + ' ' + String(u.apellido || '')).trim().toLowerCase();
+      if (!key) return;
+      if (!map[key]) map[key] = { nombre: [u.nombre, u.apellido].filter(Boolean).join(' ') || 'Cliente', dni: u.dni || '', compras: 0, total: 0, ultima: null };
+      map[key].compras = Math.max(map[key].compras, num(u.compras));
+      map[key].total = Math.max(map[key].total, num(u.totalGastado));
+      if (u.ultimaCompra && (!map[key].ultima || new Date(u.ultimaCompra) > new Date(map[key].ultima))) map[key].ultima = u.ultimaCompra;
+    });
+    const rows = Object.values(map).sort((a, b) => b.total - a.total).map(c => `<tr><td><b>${escapeHtml(c.nombre)}</b></td><td>${escapeHtml(c.dni || '—')}</td><td>${c.compras}</td><td>${formatPrice(c.total)}</td><td>${c.ultima ? new Date(c.ultima).toLocaleDateString('es-AR') : '—'}</td></tr>`).join('');
+    return `<div class="dash-head"><div class="dash-head__info"><div class="dash-head__title"><i class="fa-solid fa-users"></i> Clientes</div><div class="dash-head__sub">Personas que compraron al menos una vez en este súper</div></div></div>
+      <div class="card"><div class="card__body" style="padding:0;">${rows ? '<div class="table-wrap"><table class="data-table"><thead><tr><th>Cliente</th><th>DNI</th><th>Compras</th><th>Total</th><th>Última</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : emptyMini('fa-users', 'Todavía no hay clientes con compras', 'Cuando alguien compre en este súper, aparece acá.')}</div></div>`;
   }
+
   const nuevosHoy = state.users.filter(u => u.fechaRegistro && isToday(u.fechaRegistro)).length;
   const top = state.users.slice().sort((a, b) => num(b.totalGastado) - num(a.totalGastado))[0];
   return `<div class="dash-head"><div class="dash-head__info"><div class="dash-head__title"><i class="fa-solid fa-users"></i> Clientes ZUMA</div><div class="dash-head__sub">${state.users.length} clientes registrados</div></div><div class="dash-head__actions"><button class="btn btn--secondary btn--sm" onclick="Admin.openAnnouncementSample('lacteos')"><i class="fa-solid fa-bolt"></i> Promo rápida</button><button class="btn btn--primary btn--sm" onclick="Admin.openAnnouncementForm()"><i class="fa-solid fa-bullhorn"></i> Crear anuncio</button></div></div>
@@ -5072,6 +5335,75 @@ function openAnnouncementSample(sample) {
     nuevo: { titulo: 'Llegó algo nuevo', texto: 'Descubrilo hoy en el súper.', plantilla: 'new', posicion: 'center' },
   };
   openAnnouncementForm(null, presets[sample] || presets.lacteos);
+}
+
+
+﻿
+/* ================================================================
+   RETENCIÓN DE VENTAS · resumen al Historial
+   ================================================================ */
+const RETENTION_MS = { horas: 3600e3, dias: 86400e3, semanas: 604800e3, meses: 2592000e3, anios: 31536000e3 };
+function retentionCfg() {
+  const r = (state.config && state.config.retencion) || {};
+  return { activa: r.activa === true, cantidad: Math.max(1, num(r.cantidad) || 30), unidad: RETENTION_MS[r.unidad] ? r.unidad : 'dias' };
+}
+function openRetentionModal() {
+  const r = retentionCfg();
+  document.getElementById('retentionActive').checked = r.activa;
+  document.getElementById('retentionQty').value = r.cantidad;
+  document.getElementById('retentionUnit').value = r.unidad;
+  document.getElementById('retentionFields').hidden = !r.activa;
+  document.getElementById('retentionActive').onchange = function () {
+    document.getElementById('retentionFields').hidden = !this.checked;
+  };
+  openModal('retentionModal');
+}
+async function saveRetention(ev) {
+  ev.preventDefault();
+  const r = {
+    activa: !!document.getElementById('retentionActive').checked,
+    cantidad: Math.max(1, Math.min(999, Math.round(num(document.getElementById('retentionQty').value) || 30))),
+    unidad: document.getElementById('retentionUnit').value,
+  };
+  const cfg = Object.assign({}, state.config || {}, { retencion: r });
+  try {
+    await ghWriteWithRetry(CONFIG.files.config, () => cfg, 'Configuración de ventas');
+    state.config = cfg;
+    closeModal('retentionModal');
+    showToast(r.activa ? 'Limpieza automática activada' : 'Limpieza automática desactivada', 'success');
+    await procesarRetencionVentas();
+    renderAll();
+  } catch (e) { showToast('No se pudo guardar: ' + e.message, 'error'); }
+}
+async function procesarRetencionVentas() {
+  const r = retentionCfg();
+  if (!r.activa || state.retentionBusy) return;
+  const corte = Date.now() - r.cantidad * (RETENTION_MS[r.unidad] || RETENTION_MS.dias);
+  const viejas = state.sales.filter(s => s.fecha && new Date(s.fecha).getTime() < corte);
+  if (!viejas.length) return;
+  state.retentionBusy = true;
+  const ids = new Set(viejas.map(s => String(s.id)));
+  const resumen = viejas.map(s => ({ id: s.id, total: num(s.total), cliente: clienteNombre(s), fecha: s.fecha }));
+  try {
+    const archivo = state.archivedSales.slice();
+    resumen.forEach(x => { if (!archivo.some(a => String(a.id) === String(x.id))) archivo.push(x); });
+    await ghWriteWithRetry(CONFIG.files.historialVentas, () => archivo, 'Archivar ventas antiguas');
+    await ghWriteWithRetry(CONFIG.files.sales, (data) => (Array.isArray(data) ? data : []).filter(s => !ids.has(String(s.id))), 'Quitar ventas antiguas');
+    state.archivedSales = archivo;
+    state.sales = state.sales.filter(s => !ids.has(String(s.id)));
+    try { renderAll(); } catch (e) {}
+    showToast(viejas.length + ' ventas pasaron al Historial', 'info');
+  } catch (e) {
+    console.warn('[Retención]', e.message);
+    showToast('No se pudo limpiar ventas viejas: ' + e.message, 'error');
+  } finally { state.retentionBusy = false; }
+}
+function renderArchivedSales() {
+  const list = (state.archivedSales || []).slice().sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
+  const rows = list.map(x => `<tr><td><b>${escapeHtml(x.cliente || 'Consumidor final')}</b></td><td>${fmtFechaHora(x.fecha)}</td><td>${formatPrice(x.total)}</td></tr>`).join('');
+  const cfg = retentionCfg();
+  return `<div class="dash-head"><div class="dash-head__info"><div class="dash-head__title"><i class="fa-solid fa-clock-rotate-left"></i> Historial</div><div class="dash-head__sub">${list.length} ventas resumidas · ${cfg.activa ? 'limpieza cada ' + cfg.cantidad + ' ' + cfg.unidad : 'limpieza desactivada'}</div></div><div class="dash-head__actions"><button class="btn btn--secondary btn--sm" data-action="retention"><i class="fa-solid fa-gear"></i> Configurar</button></div></div>
+    <div class="card"><div class="card__body" style="padding:0;">${rows ? '<div class="table-wrap"><table class="data-table"><thead><tr><th>Cliente</th><th>Fecha</th><th>Total</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : emptyMini('fa-clock-rotate-left', 'El Historial está vacío', 'Cuando una venta pase el tiempo configurado, se guarda acá sólo con total, cliente y fecha.')}</div></div>`;
 }
 
 
@@ -6546,37 +6878,6 @@ function openProductForm(productId = null, opts = {}) {
     idInput.setAttribute('disabled', 'disabled');
     document.getElementById('productName').value = p.name;
     document.getElementById('productPrice').value = p.price;
-    const stockInput = document.getElementById('productStock');
-    const stockMinInput = document.getElementById('productStockMin');
-    const stockHint = document.getElementById('productStockHint');
-    if (stockInput) stockInput.value = (p.stock === null || p.stock === undefined) ? '' : p.stock;
-    if (stockMinInput) stockMinInput.value = p.stockMin || 5;
-    if (stockHint) {
-      const st = stockDe(p);
-      if (st) {
-        const fecha = p.stockDesde ? new Date(p.stockDesde).toLocaleDateString('es-AR') : '—';
-        const estado = st.disponible > 0
-          ? 'quedan ' + st.disponible
-          : (st.disponible === 0 ? 'no queda ninguna' : 'faltan ' + Math.abs(st.disponible));
-        stockHint.innerHTML = 'Contado el ' + escapeHtml(fecha) + ' · se vendieron <strong>' + st.vendidas +
-          '</strong> desde entonces · <strong>' + escapeHtml(estado) + '</strong>.';
-      } else {
-        stockHint.innerHTML = 'Se descuenta solo con cada venta. Si no lo cargás, las ventas se registran igual.';
-      }
-      /* Historial: qué se cargó antes, cuándo y quién */
-      const histStock = (p.stockHist || []).slice(-3).reverse();
-      if (histStock.length) {
-        stockHint.innerHTML += '<div style="margin-top:7px; padding-top:7px; border-top:1px dashed var(--border-light);">' +
-          '<strong>Últimas cargas:</strong><br>' +
-          histStock.map(h => {
-            const fch = h.fecha ? new Date(h.fecha).toLocaleDateString('es-AR') : '—';
-            return escapeHtml(fch) + ': ' + num(h.cantidad) +
-              (h.anterior !== null && h.anterior !== undefined ? ' (había ' + num(h.anterior) + ')' : '') +
-              ' · ' + escapeHtml(h.por || '—');
-          }).join('<br>') +
-        '</div>';
-      }
-    }
     (p.tiers || []).forEach(t => addTierRow(t.qty, t.price));
     cargarOfertaEnForm(p);
   } else {
@@ -6586,12 +6887,6 @@ function openProductForm(productId = null, opts = {}) {
     origInput.value = '';
     idInput.removeAttribute('disabled');
     idInput.value = (opts.prefillId || '').toUpperCase();
-    const stockInput = document.getElementById('productStock');
-    const stockMinInput = document.getElementById('productStockMin');
-    const stockHint = document.getElementById('productStockHint');
-    if (stockInput) stockInput.value = '';
-    if (stockMinInput) stockMinInput.value = 5;
-    if (stockHint) stockHint.innerHTML = 'Se descuenta solo con cada venta. Si no lo cargás, las ventas se registran igual.';
     cargarOfertaEnForm(null);
     addTierRow();
   }
@@ -6604,6 +6899,8 @@ function cargarOfertaEnForm(p) {
   const precio = document.getElementById('productOfertaPrecio');
   const stockOf = document.getElementById('productOfertaStock');
   const hasta = document.getElementById('productOfertaHasta');
+  const alertaOn = document.getElementById('productOfertaAlertaOn');
+  const alertaMin = document.getElementById('productOfertaStockMin');
   const hint = document.getElementById('ofertaEstadoHint');
   const of = (p && p.oferta) ? p.oferta : null;
   const activa = !!(of && of.activa);
@@ -6611,6 +6908,9 @@ function cargarOfertaEnForm(p) {
   if (precio) precio.value = of ? of.precio : '';
   if (stockOf) stockOf.value = (of && of.stock !== null) ? of.stock : '';
   if (hasta) hasta.value = (of && of.hasta) ? String(of.hasta).slice(0, 10) : '';
+  if (alertaOn) alertaOn.checked = !!(of && of.alertaActiva);
+  if (alertaMin) alertaMin.value = (of && of.stockMin) ? of.stockMin : 5;
+  toggleOfertaAlerta(!!(of && of.alertaActiva));
   if (hint) {
     hint.innerHTML = of
       ? estadoOfertaTexto(p)
@@ -6619,12 +6919,18 @@ function cargarOfertaEnForm(p) {
   toggleOfertaForm(activa);
 }
 
+function toggleOfertaAlerta(valor) {
+  const wrap = document.getElementById('productOfertaAlertaWrap');
+  if (wrap) wrap.hidden = !valor;
+}
+
 function toggleOfertaForm(valor) {
   const caja = document.getElementById('ofertaCampos');
   const check = document.getElementById('productOfertaOn');
   const activo = (valor === undefined) ? !!(check && check.checked) : !!valor;
   if (check) check.checked = activo;
   if (caja) caja.hidden = !activo;
+  if (activo) toggleOfertaAlerta(!!(document.getElementById('productOfertaAlertaOn') || {}).checked);
 }
 
 /** Texto con el estado real de la oferta (ventas, restantes y vencimiento) */
@@ -6675,67 +6981,34 @@ async function saveProductForm(e) {
   });
   tiers.sort((a, b) => a.qty - b.qty);
 
-  /* Stock: se conserva el que ya tenía el producto; el panel ya no lo edita. */
-  const stockInput = document.getElementById('productStock');
-  const stockTxt = stockInput ? String(stockInput.value || '').trim() : '';
   const prev = mode === 'edit' ? state.products.find(x => x.id === origId) : null;
-  let stock = null, stockDesde = null;
-  if (stockInput && stockTxt !== '') {
-    const n = num(stockTxt);
-    if (!isNaN(n) && n >= 0) {
-      stock = n;
-      stockDesde = (prev && prev.stock === n && prev.stockDesde)
-        ? prev.stockDesde
-        : new Date().toISOString();
-    }
-  }
-
   const product = { name, id, price, tiers };
-  if (stock !== null) {
-    product.stock = stock;
-    product.stockDesde = stockDesde;
-  } else if (prev) {
-    if (prev.stock !== null && prev.stock !== undefined) product.stock = prev.stock;
+  if (prev && prev.stock !== null && prev.stock !== undefined) {
+    product.stock = prev.stock;
     if (prev.stockDesde) product.stockDesde = prev.stockDesde;
-    if (prev.stockHist) product.stockHist = prev.stockHist;
-    if (prev.stockMin) product.stockMin = prev.stockMin;
-  }
-  if (prev && prev.stockMin) product.stockMin = prev.stockMin;
-  const stockMinInput = document.getElementById('productStockMin');
-  if (stockMinInput) {
-    const sm = Math.max(1, Math.round(num(stockMinInput.value) || 5));
-    product.stockMin = sm;
   }
 
-  /* Historial: sólo si todavía existe el campo de stock. */
-  const hist = (prev && Array.isArray(prev.stockHist)) ? prev.stockHist.slice() : [];
-  if (stockInput && stock !== null && (!prev || prev.stock !== stock)) {
-    hist.push({
-      fecha: new Date().toISOString(),
-      cantidad: stock,
-      anterior: (prev && typeof prev.stock === 'number') ? prev.stock : null,
-      por: 'Jefe',
-    });
-  }
-  if (hist.length) product.stockHist = hist.slice(-20);
-
-  /* Oferta: si el interruptor está apagado, no se guarda oferta (vuelve al precio normal) */
+  /* Oferta: el stock y la alerta viven dentro de la oferta. */
   const ofOn = document.getElementById('productOfertaOn');
   if (ofOn && ofOn.checked) {
     const precioOf = num(document.getElementById('productOfertaPrecio').value);
     const stockTxtOf = String((document.getElementById('productOfertaStock') || {}).value || '').trim();
     const hastaOf = String((document.getElementById('productOfertaHasta') || {}).value || '').trim();
+    const alertaOn = !!(document.getElementById('productOfertaAlertaOn') || {}).checked;
+    const minOf = Math.max(1, Math.round(num((document.getElementById('productOfertaStockMin') || {}).value) || 5));
     if (!precioOf || precioOf <= 0) { showToast('Poné el precio de oferta', 'error'); return; }
     if (precioOf >= price) { showToast('La oferta tiene que ser más barata que el precio normal', 'error'); return; }
+    if (stockTxtOf === '') { showToast('Poné el stock de la oferta', 'error'); return; }
+    const stockOf = Math.max(0, Math.round(num(stockTxtOf)));
+    if (stockOf <= 0) { showToast('La oferta necesita stock mayor a 0', 'error'); return; }
     const antes = prev && prev.oferta ? prev.oferta : null;
-    const stockOf = stockTxtOf === ''
-      ? (antes && antes.stock !== undefined ? antes.stock : null)
-      : Math.max(1, Math.round(num(stockTxtOf)));
-    const igual = antes && antes.precio === precioOf && antes.stock === stockOf;
+    const igual = antes && antes.precio === precioOf && antes.stock === stockOf && antes.stockMin === minOf && antes.alertaActiva === alertaOn;
     product.oferta = {
       activa: true,
       precio: precioOf,
       stock: stockOf,
+      stockMin: minOf,
+      alertaActiva: alertaOn,
       desde: (igual && antes.desde) ? antes.desde : new Date().toISOString(),
       hasta: hastaOf || null,
       por: 'Jefe',
@@ -6804,143 +7077,93 @@ function confirmDeleteProduct(id) {
 /* ================================================================
    CONFIGURACIÓN
    ================================================================ */
-function renderSettings() {
+﻿function renderSettings() {
   const t = DASH_TENANT || {};
-  const cfg = state.config || {};
+  const pass = state.superPassword || '';
   return `
     <div class="section-title">
       <h2><i class="fa-solid fa-gear"></i> Configuración</h2>
       <span class="badge badge--gray">${escapeHtml(t.nombre || 'Súper')}</span>
     </div>
 
-    <div class="card" style="margin-bottom:16px;">
+    <div class="card settings-super" style="margin-bottom:16px;">
       <div class="card__header">
         <div class="card__title"><i class="fa-solid fa-store"></i> Datos del súper</div>
-        <span class="badge badge--green"><i class="fa-solid fa-lock"></i> Sólo lectura</span>
+        <span class="badge badge--green"><i class="fa-solid fa-shield-halved"></i> Cuenta del dueño</span>
       </div>
       <div class="card__body">
-        <div class="info-list">
-          <div class="info-row"><span>Súper</span><strong>${escapeHtml(t.nombre || '—')}</strong></div>
-          <div class="info-row"><span>ID</span><strong>${escapeHtml(t.id || '—')}</strong></div>
-          <div class="info-row"><span>Ciudad</span><strong>${escapeHtml(t.ciudad || '—')}</strong></div>
+        <div class="settings-super__grid">
+          <div class="settings-super__art"><i class="fa-solid fa-shop"></i><span></span></div>
+          <div class="info-list">
+            <div class="info-row"><span>Súper</span><strong>${escapeHtml(t.nombre || '—')}</strong></div>
+            <div class="info-row"><span>Usuario</span><strong>${escapeHtml(t.dashboardUser || t.id || '—')}</strong></div>
+            <div class="info-row"><span>Ciudad</span><strong>${escapeHtml(t.ciudad || '—')}</strong></div>
+            <div class="info-row"><span>Clave del súper</span><strong class="pass-visible"><span id="superPassValue">${pass ? escapeHtml(pass) : 'No guardada'}</span><button class="pass-eye" type="button" onclick="Admin.toggleSuperPassword()" title="Mostrar u ocultar"><i class="fa-solid fa-eye"></i></button></strong></div>
+          </div>
         </div>
       </div>
     </div>
 
-    <div class="card" style="margin-bottom:16px;">
-      <div class="card__header">
-        <div class="card__title"><i class="fa-solid fa-sliders"></i> Configuración de la caja</div>
-      </div>
-      <div class="card__body">
-        <form id="settingsForm" onsubmit="Admin.saveSettings(event)">
-          <div class="form-grid">
-            <div class="form-field">
-              <label>Nombre de esta caja</label>
-              <input type="text" id="setCajaName" value="${escapeHtml(cfg.cajaName || 'Caja 1')}" placeholder="Caja 1">
-            </div>
-            <div class="form-field">
-              <label>Moneda</label>
-              <input type="text" id="setMoneda" value="${escapeHtml(cfg.moneda || 'ARS')}" placeholder="ARS">
-            </div>
-            <div class="form-field">
-              <label>Dirección</label>
-              <input type="text" id="setDireccion" value="${escapeHtml(cfg.direccion || t.direccion || '')}" placeholder="Av. Siempre Viva 123">
-            </div>
-            <div class="form-field">
-              <label>Teléfono</label>
-              <input type="tel" id="setTelefono" value="${escapeHtml(cfg.telefono || t.telefono || '')}" placeholder="11 5555 5555">
-            </div>
-          </div>
-          <div style="display:flex;justify-content:flex-end;margin-top:16px;">
-            <button class="btn btn--primary" type="submit"><i class="fa-solid fa-check"></i> Guardar configuración</button>
-          </div>
-        </form>
-      </div>
-    </div>
-
-    <div class="card card--danger" style="border-color:#FECACA;">
-      <div class="card__header">
-        <div class="card__title" style="color:#B91C1C;"><i class="fa-solid fa-triangle-exclamation"></i> Limpiar datos del súper</div>
-        <span class="badge badge--red">Irreversible</span>
-      </div>
-      <div class="card__body">
-        <div class="insight insight--bad" style="margin-bottom:14px;">
-          <i class="fa-solid fa-circle-exclamation"></i>
-          <span>Borra <b>todo</b> de este súper: productos, clientes locales, ventas, historial, cobros, cierres, ofertas y cuentas de cajeras. Tu cuenta de administrador se conserva para que puedas seguir entrando.</span>
-        </div>
-        <div class="form-grid">
-          <div class="form-field">
-            <label>Clave del súper</label>
-            <input type="password" id="resetSuperPass" placeholder="Tu contraseña de administrador" autocomplete="current-password">
-          </div>
-          <div class="form-field">
-            <label>Confirmación</label>
-            <input type="text" id="resetSuperConfirm" placeholder="Escribí BORRAR" autocomplete="off">
-          </div>
-        </div>
-        <div class="form-error" id="resetSuperError" style="color:#B91C1C;font-weight:800;font-size:12px;min-height:18px;"></div>
-        <div style="display:flex;justify-content:flex-end;margin-top:10px;">
-          <button class="btn" style="background:#DC2626;color:#fff;" type="button" onclick="Admin.resetSuper(event)">
-            <i class="fa-solid fa-trash-can"></i> Limpiar toda la base
-          </button>
-        </div>
+    <div class="card danger-card">
+      <div class="danger-card__art"><span></span><i class="fa-solid fa-broom"></i></div>
+      <div class="danger-card__body">
+        <span class="danger-card__kicker">Zona delicada</span>
+        <h3>Limpiar datos del súper</h3>
+        <p>Dejá el súper como nuevo. Se borran productos, ventas, clientes, cobros, ofertas y cuentas de cajeras; tu cuenta de administrador se conserva.</p>
+        <button class="btn btn--danger" type="button" onclick="Admin.openResetWarning()"><i class="fa-solid fa-trash-can"></i> Limpiar datos</button>
       </div>
     </div>
   `;
 }
 
-async function saveSettings(ev) {
-  ev.preventDefault();
-  const cfg = Object.assign({}, state.config || {}, {
-    cajaName: (document.getElementById('setCajaName').value || '').trim() || 'Caja 1',
-    moneda: (document.getElementById('setMoneda').value || '').trim() || 'ARS',
-    direccion: (document.getElementById('setDireccion').value || '').trim(),
-    telefono: (document.getElementById('setTelefono').value || '').trim(),
-  });
-  try {
-    await ghWriteWithRetry(CONFIG.files.config, () => cfg, 'Configuración del súper');
-    state.config = cfg;
-    showToast('Configuración guardada', 'success');
-  } catch (e) {
-    showToast('No se pudo guardar: ' + e.message, 'error');
-  }
+function toggleSuperPassword() {
+  const el = document.getElementById('superPassValue');
+  const btn = document.querySelector('.pass-eye i');
+  if (!el) return;
+  const saved = state.superPassword || 'No guardada';
+  const showing = el.getAttribute('data-show') === '1';
+  el.textContent = showing ? saved.replace(/./g, '•') : saved;
+  el.setAttribute('data-show', showing ? '0' : '1');
+  if (btn) btn.className = 'fa-solid ' + (showing ? 'fa-eye' : 'fa-eye-slash');
 }
-
-async function resetSuper(ev) {
-  const pass = document.getElementById('resetSuperPass').value;
-  const conf = (document.getElementById('resetSuperConfirm').value || '').trim().toUpperCase();
+function openResetWarning() { openModal('resetWarningModal'); }
+function openResetPassword() {
+  closeModal('resetWarningModal');
   const err = document.getElementById('resetSuperError');
-  err.textContent = '';
-  if (!pass) { err.textContent = 'Ingresá la clave del súper.'; return; }
-  if (conf !== 'BORRAR') { err.textContent = 'Escribí BORRAR para confirmar.'; return; }
-  const btn = ev && ev.target ? ev.target.closest('button') : null;
+  if (err) err.textContent = '';
+  const inp = document.getElementById('resetSuperPass');
+  if (inp) inp.value = '';
+  openModal('resetPasswordModal');
+  setTimeout(() => { try { inp.focus(); } catch (e) {} }, 180);
+}
+async function confirmReset() {
+  const pass = document.getElementById('resetSuperPass').value;
+  const err = document.getElementById('resetSuperError');
+  const btn = document.getElementById('resetConfirmBtn');
+  if (err) err.textContent = '';
+  if (!pass) { if (err) err.textContent = 'Ingresá la clave del súper.'; return; }
   if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Limpiando…'; }
   try {
-    const res = await ZumaTenant.rpc('zuma_admin_reset_super', {
-      p_token: DB_TOKEN, p_password: pass, p_confirm: 'BORRAR',
-    });
+    const res = await ZumaTenant.rpc('zuma_admin_reset_super', { p_token: DB_TOKEN, p_password: pass, p_confirm: 'BORRAR' });
     if (!res || !res.ok) {
-      const map = {
-        PASSWORD_INCORRECTA: 'La clave del súper no es correcta.',
-        CONFIRMACION_INVALIDA: 'Escribí BORRAR para confirmar.',
-      };
-      throw new Error(map[res && res.error] || 'No se pudo limpiar la base.');
+      const map = { PASSWORD_INCORRECTA: 'La clave del súper no es correcta.', CONFIRMACION_INVALIDA: 'No se pudo confirmar.' };
+      throw new Error(map[res && res.error] || 'No se pudo limpiar.');
     }
     try {
       if (DASH_TENANT && DASH_TENANT.centralKey) {
-        await ZumaGlobal.rpc('zuma_global_purge_super_purchases', {
-          p_super_id: DASH_TENANT.id, p_key: DASH_TENANT.centralKey,
-        });
+        await ZumaGlobal.rpc('zuma_global_purge_super_purchases', { p_super_id: DASH_TENANT.id, p_key: DASH_TENANT.centralKey });
       }
-    } catch (e) { console.warn('[Config] Historial global:', e.message); }
+    } catch (e) { console.warn('[Reset] Historial global:', e.message); }
+    closeModal('resetPasswordModal');
     await loadAllData();
     renderAll();
-    showToast('Base limpiada. Quedó todo como nuevo.', 'success');
+    showToast('Datos limpiados. El súper quedó como nuevo.', 'success');
   } catch (e) {
-    err.textContent = e.message || 'No se pudo limpiar la base.';
-    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-trash-can"></i> Limpiar toda la base'; }
+    if (err) err.textContent = e.message || 'No se pudo limpiar.';
+    if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-broom"></i> Limpiar todo'; }
   }
 }
+
 
 /* ================================================================
    CAJERAS
@@ -7390,7 +7613,6 @@ function renderSales() {
                 <td data-th="N° de venta">
                   <div class="data-table__mono">${escapeHtml(nro || '—')}</div>
                   ${pago && pago.metodo ? `<div class="data-table__secondary"><i class="fa-solid ${metodoIcon(pago.metodo)}"></i> ${escapeHtml(metodoLabel(pago.metodo))}</div>` : ''}
-                  ${pago && pago.caja ? `<div class="data-table__secondary"><i class="fa-solid fa-cash-register"></i> ${escapeHtml(pago.caja)}</div>` : ''}
                 </td>
                 <td style="text-align:right;" class="data-table__amount" data-th="Total">${formatPrice(s.total)}</td>
                 <td style="text-align:right; width:1%;" data-th="">
@@ -8471,6 +8693,7 @@ const Admin = {
   },
   goSub(sub) {
     state.sub[state.section] = sub;
+    pushDashboardHistory();
     renderAll();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   },
@@ -8503,6 +8726,7 @@ const Admin = {
     if (state.userDetailDni) openUserDetail(state.userDetailDni);
   },
   toggleOfertaForm(v) { toggleOfertaForm(v); },
+  toggleOfertaAlerta(v) { toggleOfertaAlerta(v); },
   openCerrarCaja(nombre) { openCerrarCaja(nombre); },
   openCierreDetail(id) { openCierreDetail(id); },
   refreshCaja: async function () {
@@ -8538,13 +8762,17 @@ const Admin = {
   openAnnouncements,
   openAnnouncementSample,
   toggleDiscount,
+  openRetentionModal,
+  saveRetention,
   openSaleDetail,
   openMonthDetail,
   closeMonth,
   reopenMonth,
   clearGoal,
-  saveSettings,
-  resetSuper,
+  toggleSuperPassword,
+  openResetWarning,
+  openResetPassword,
+  confirmReset,
   openContactModal,
   goToContact,
   refresh: async function () {
@@ -8569,6 +8797,9 @@ async function handleAction(el, e) {
       break;
     case 'sub':
       Admin.goSub(el.getAttribute('data-sub'));
+      break;
+    case 'retention':
+      openRetentionModal();
       break;
     case 'sort':
       Admin.setSort(el.getAttribute('data-table'), el.getAttribute('data-key'));
@@ -8865,10 +9096,11 @@ async function init() {
   try { window.__MP_OK = true; } catch (e) {}
   const ready = await dashBoot();
   if (!ready) return;
+  initDashboardHistory();
   const sidebarSuper = document.getElementById('sidebarSuper');
-  if (sidebarSuper && DASH_TENANT) sidebarSuper.textContent = DASH_TENANT.nombre || 'Mendoza Pay';
+  if (sidebarSuper && DASH_TENANT) sidebarSuper.textContent = DASH_TENANT.nombre || 'Zuma Suite';
   const topSuper = document.getElementById('dashTopSuper');
-  if (topSuper && DASH_TENANT) topSuper.innerHTML = '<i class="fa-solid fa-store"></i> <b>' + escapeHtml(DASH_TENANT.nombre || 'Mendoza Pay') + '</b>';
+  if (topSuper && DASH_TENANT) topSuper.innerHTML = '<i class="fa-solid fa-store"></i> <b>' + escapeHtml(DASH_TENANT.nombre || 'Zuma Suite') + '</b>';
   const logoutBtn = document.getElementById('dashLogoutBtn');
   if (logoutBtn) logoutBtn.addEventListener('click', () => { if (confirm('¿Cerrar sesión del Dashboard?')) dashboardLogout(); });
 
